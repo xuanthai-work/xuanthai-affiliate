@@ -20,7 +20,7 @@ Thay cho phạm vi Phase 0–2 của `affiliate-project-init.html`. File cũ gi�
 | Danh mục (`/danh-muc/<slug>`) | Chỉ hiện danh mục đã có sản phẩm |
 | Giới thiệu, Chính sách riêng tư | Công bố affiliate, thông tin liên hệ |
 
-Admin: đăng nhập, thêm/sửa/ẩn sản phẩm, tải ảnh, nhập Excel. Bấm "Đăng" là trang khách tự hiện trong khoảng 1 phút.
+Admin: đăng nhập, thêm/sửa/ẩn sản phẩm, tải ảnh, nhập Excel. Bấm "Đăng" xong, khách tải lại trang là thấy.
 
 Không làm: tự lấy dữ liệu từ Shopee, job đồng bộ, hiển thị giá, Lazada/TikTok Shop.
 

@@ -1,0 +1,11 @@
+---
+import ProductPage from '../../components/shop/ProductPage';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Sản phẩm">
+  <ProductPage client:only="react" />
+  <noscript>
+    <p>Bạn cần bật JavaScript để xem sản phẩm.</p>
+  </noscript>
+</BaseLayout>

@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useRef, useState, type ChangeEvent } from 'react';
 import { categories, categorySlugs, type CategorySlug } from '../../data/categories';
-import { toJpeg } from '../../lib/image';
+import { thumbPath, toJpegs } from '../../lib/image';
 import {
   findProblems,
   slugify,
@@ -25,9 +25,12 @@ interface Props {
 interface FormImage {
   path: string;
   url: string;
-  /** Có giá trị khi ảnh chưa được tải lên. */
-  blob?: Blob;
+  /** Có giá trị khi ảnh mới chọn, chưa có trong bucket. */
+  blobs?: { full: Blob; thumb: Blob };
 }
+
+/** Mỗi ảnh có hai file trong bucket. */
+const withThumbs = (paths: string[]) => paths.flatMap((path) => [path, thumbPath(path)]);
 
 const savedMessages: Record<Status, string> = {
   draft: 'Đã lưu nháp',
@@ -51,8 +54,8 @@ export default function ProductForm({ db, product, onSaved, onCancel }: Props) {
   );
   const [errors, setErrors] = useState<string[]>([]);
   const [busy, setBusy] = useState('');
-  // Mọi ảnh của form này đang nằm trong bucket, để dọn những ảnh không dùng nữa.
-  const stored = useRef(new Set(product?.images));
+  // Mọi file ảnh của form này đang nằm trong bucket, để dọn những file không dùng nữa.
+  const stored = useRef(new Set(withThumbs(product?.images ?? [])));
 
   function set<K extends keyof FormValues>(name: K, value: FormValues[K]) {
     setValues((current) => ({ ...current, [name]: value }));
@@ -80,8 +83,12 @@ export default function ProductForm({ db, product, onSaved, onCancel }: Props) {
     // Lần lượt từng ảnh để điện thoại không hết bộ nhớ.
     for (const file of files) {
       try {
-        const blob = await toJpeg(file);
-        const image = { path: `${crypto.randomUUID()}.jpg`, url: URL.createObjectURL(blob), blob };
+        const blobs = await toJpegs(file);
+        const image = {
+          path: `${crypto.randomUUID()}.jpg`,
+          url: URL.createObjectURL(blobs.full),
+          blobs,
+        };
         setImages((current) => [...current, image]);
       } catch (error) {
         problems.push((error as Error).message);
@@ -98,10 +105,22 @@ export default function ProductForm({ db, product, onSaved, onCancel }: Props) {
 
     setBusy('Đang lưu…');
     try {
-      for (const { path, blob } of images) {
-        // Lần lưu trước có thể đã tải ảnh này lên rồi mới lỗi.
-        if (!blob || stored.current.has(path)) continue;
-        const { error } = await bucket(db).upload(path, blob, { contentType: 'image/jpeg' });
+      const uploads = images.flatMap(({ path, blobs }): [string, Blob][] =>
+        blobs
+          ? [
+              [path, blobs.full],
+              [thumbPath(path), blobs.thumb],
+            ]
+          : [],
+      );
+      for (const [path, blob] of uploads) {
+        // Lần lưu trước có thể đã tải file này lên rồi mới lỗi.
+        if (stored.current.has(path)) continue;
+        const { error } = await bucket(db).upload(path, blob, {
+          contentType: 'image/jpeg',
+          // Tên file là uuid, nội dung không bao giờ đổi.
+          cacheControl: '31536000',
+        });
         if (error) {
           setErrors([`Không tải được ảnh lên: ${error.message}`]);
           return;
@@ -122,7 +141,8 @@ export default function ProductForm({ db, product, onSaved, onCancel }: Props) {
         return;
       }
 
-      const unused = [...stored.current].filter((path) => !paths.includes(path));
+      const used = withThumbs(paths);
+      const unused = [...stored.current].filter((path) => !used.includes(path));
       const removal = unused.length > 0 ? await bucket(db).remove(unused) : null;
       onSaved(
         data as Product,

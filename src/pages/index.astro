@@ -1,51 +1,13 @@
 ---
-import ProductCard from '../components/ProductCard.astro';
-import { categories, categorySlugs } from '../data/categories';
+import ProductList from '../components/shop/ProductList';
 import { site } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getProducts } from '../lib/products';
-
-const products = await getProducts();
-const used = categorySlugs.filter((slug) => products.some((p) => p.data.category === slug));
 ---
 
 <BaseLayout>
   <h1>{site.description}</h1>
-  <nav class="chips" aria-label="Danh mục">
-    {used.map((slug) => (
-      <a href={`/danh-muc/${slug}/`}>{categories[slug]}</a>
-    ))}
-  </nav>
-  <input id="search" type="search" placeholder="Tìm sản phẩm" aria-label="Tìm sản phẩm" hidden />
-  <ul class="grid">
-    {products.map((product) => (
-      <ProductCard product={product} />
-    ))}
-  </ul>
-  <p id="empty" role="status" hidden>
-    Không tìm thấy sản phẩm
-  </p>
+  <ProductList client:only="react" />
+  <noscript>
+    <p>Bạn cần bật JavaScript để xem sản phẩm.</p>
+  </noscript>
 </BaseLayout>
-
-<script>
-  import { matches } from '../lib/search';
-
-  const input = document.querySelector<HTMLInputElement>('#search');
-  const empty = document.querySelector<HTMLElement>('#empty');
-  const cards = document.querySelectorAll<HTMLElement>('.card');
-
-  function filter() {
-    let shown = 0;
-    for (const card of cards) {
-      card.hidden = !matches(card.dataset.title ?? '', input?.value ?? '');
-      if (!card.hidden) shown++;
-    }
-    if (empty) empty.hidden = shown > 0;
-  }
-
-  if (input) {
-    input.hidden = false;
-    input.addEventListener('input', filter);
-    filter();
-  }
-</script>

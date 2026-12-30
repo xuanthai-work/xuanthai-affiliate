@@ -2,7 +2,7 @@
 
 Phạm vi sản phẩm nằm trong `affiliate-brief-v2.md`. `affiliate-project-init.html` là brief cũ, chỉ tham khảo khi có Open API.
 
-- Site build tĩnh, không có server. Trang khách và `/admin` là React trong Astro, đọc Supabase từ trình duyệt: đăng sản phẩm không cần build lại. Trang khách hỏi lại dữ liệu mỗi 60 giây khi tab đang hiện, để khách không phải tải lại.
+- Site build tĩnh, không có server. Trang khách và `/admin` là React trong Astro, đọc Supabase từ trình duyệt: đăng sản phẩm không cần build lại. Trang khách chỉ tải khi mở; khách tải lại trang thì thấy món mới (không polling, không Realtime).
 - Trang khách chỉ lấy sản phẩm `published` (lọc tường minh), dùng ảnh nhỏ ở danh sách để tiết kiệm băng thông Supabase Free.
 - Supabase là database, đăng nhập và kho ảnh. Phân quyền bằng RLS; ẩn route không phải bảo mật. Repo public: chỉ publishable key được có mặt ở client, không commit service role key.
 - Chỉ người có trong bảng `admin_users` được ghi; khách chỉ đọc sản phẩm `published`. Tắt đăng ký công khai.
