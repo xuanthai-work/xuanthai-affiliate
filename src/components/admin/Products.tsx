@@ -47,12 +47,20 @@ export default function Products({ db, onSignOut }: Props) {
     window.scrollTo(0, 0);
   }
 
+  function handleDeleted(id: string, message: string) {
+    setProducts((list) => (list ?? []).filter((item) => item.id !== id));
+    setNotice(message);
+    setEditing(null);
+    window.scrollTo(0, 0);
+  }
+
   if (editing) {
     return (
       <ProductForm
         db={db}
         product={editing === 'new' ? null : editing}
         onSaved={handleSaved}
+        onDeleted={handleDeleted}
         onCancel={() => setEditing(null)}
       />
     );

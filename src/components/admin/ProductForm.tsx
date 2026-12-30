@@ -19,6 +19,7 @@ interface Props {
   /** `null` là thêm mới. */
   product: Product | null;
   onSaved: (product: Product, message: string) => void;
+  onDeleted: (id: string, message: string) => void;
   onCancel: () => void;
 }
 
@@ -46,7 +47,7 @@ function describeError(error: { code?: string; message: string }): string {
   return `Không lưu được: ${error.message}`;
 }
 
-export default function ProductForm({ db, product, onSaved, onCancel }: Props) {
+export default function ProductForm({ db, product, onSaved, onDeleted, onCancel }: Props) {
   const [values, setValues] = useState<FormValues>(() => toFormValues(product));
   const [autoSlug, setAutoSlug] = useState(product === null);
   const [images, setImages] = useState<FormImage[]>(
@@ -150,6 +151,36 @@ export default function ProductForm({ db, product, onSaved, onCancel }: Props) {
       );
     } catch (error) {
       setErrors([`Không lưu được: ${(error as Error).message}`]);
+    } finally {
+      setBusy('');
+    }
+  }
+
+  async function remove({ id, title }: Product) {
+    if (!window.confirm(`Xoá hẳn "${title}" cùng toàn bộ ảnh? Không lấy lại được.`)) return;
+
+    setErrors([]);
+    setBusy('Đang xoá…');
+    try {
+      // Xoá dòng trước: lỗi giữa chừng thì chỉ thừa file, không có sản phẩm đang đăng mà mất ảnh.
+      const { data, error } = await db.from('products').delete().eq('id', id).select('id');
+      if (error) {
+        setErrors([`Không xoá được: ${error.message}`]);
+        return;
+      }
+      // Không còn quyền thì RLS không báo lỗi mà xoá 0 dòng.
+      if (data.length === 0) {
+        setErrors([
+          'Không xoá được sản phẩm, có thể phiên đăng nhập đã hết hoặc sản phẩm đã bị xoá.',
+        ]);
+        return;
+      }
+
+      const paths = [...stored.current];
+      const removal = paths.length > 0 ? await bucket(db).remove(paths) : null;
+      onDeleted(id, removal?.error ? 'Đã xoá, nhưng chưa xoá được ảnh trong kho' : 'Đã xoá');
+    } catch (error) {
+      setErrors([`Không xoá được: ${(error as Error).message}`]);
     } finally {
       setBusy('');
     }
@@ -266,6 +297,11 @@ export default function ProductForm({ db, product, onSaved, onCancel }: Props) {
             <button type="button" onClick={onCancel}>
               Huỷ
             </button>
+            {product && (
+              <button type="button" className="danger" onClick={() => void remove(product)}>
+                Xoá
+              </button>
+            )}
           </div>
         </fieldset>
       </form>

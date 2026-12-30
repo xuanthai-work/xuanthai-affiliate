@@ -111,6 +111,11 @@ fieldset:disabled button {
   color: #fff;
 }
 
+.danger {
+  border-color: var(--error);
+  color: var(--error);
+}
+
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
