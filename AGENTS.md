@@ -2,15 +2,15 @@
 
 Phạm vi sản phẩm nằm trong `affiliate-brief-v2.md`. `affiliate-project-init.html` là brief cũ, chỉ tham khảo khi có Open API.
 
-- Trang khách là Astro xuất tĩnh: vẫn xem được khi Supabase Free tạm dừng. Admin (`/admin`) và phần có hiệu ứng dùng React trong Astro.
+- Site build tĩnh, không có server. Trang khách và `/admin` là React trong Astro, đọc Supabase từ trình duyệt: đăng sản phẩm không cần build lại. Trang khách hỏi lại dữ liệu mỗi 60 giây khi tab đang hiện, để khách không phải tải lại.
+- Trang khách chỉ lấy sản phẩm `published` (lọc tường minh), dùng ảnh nhỏ ở danh sách để tiết kiệm băng thông Supabase Free.
 - Supabase là database, đăng nhập và kho ảnh. Phân quyền bằng RLS; ẩn route không phải bảo mật. Repo public: chỉ publishable key được có mặt ở client, không commit service role key.
 - Chỉ người có trong bảng `admin_users` được ghi; khách chỉ đọc sản phẩm `published`. Tắt đăng ký công khai.
-- Schema thay đổi qua file SQL đánh số trong `supabase/migrations/`, chạy lại được, User tự chạy trong SQL Editor.
+- Schema thay đổi qua file SQL đánh số trong `supabase/migrations/`, chạy lại được. Supabase nối GitHub: khi bật "Deploy to production", push lên `main` chạy migration vào database thật, nên chỉ push sau QA và khi User đồng ý.
 - Ảnh được mã hoá lại ở trình duyệt trước khi tải lên để bỏ EXIF (toạ độ GPS).
-- Cho tới khi trang khách đọc từ database, sản phẩm vẫn là file Markdown trong `src/content/products/` (trường: `title`, `slug`, `category`, `images`, `affiliate_url`, `used_since`, `pros`, `cons`, `published_at`, `sample`).
 - `affiliate_url` giữ nguyên như Shopee cấp: không rút gọn, không bọc link trung gian, không tự chuyển hướng (điều khoản Affiliate).
 - Ảnh và mô tả là của chủ site, không lấy từ Shopee; không hiển thị giá; không dùng logo hay tên Shopee làm thương hiệu (điều khoản Affiliate).
 - Trang có link affiliate phải ghi rõ site nhận hoa hồng; link ra ngoài dùng `rel="sponsored nofollow noopener noreferrer"`.
 - Chỉ Shopee, không thêm sàn đối thủ (Lazada, TikTok Shop).
-- Chi phí hạ tầng 0 đồng: deploy Cloudflare Workers Static Assets gói Free.
+- Chi phí hạ tầng 0 đồng. Host file tĩnh chưa chốt (Cloudflare cho dùng thương mại; Vercel Hobby thì không). Cloudflare Workers chỉ dùng khi thật sự cần.
 - Giao diện tiếng Việt, ưu tiên mobile.

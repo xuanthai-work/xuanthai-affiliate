@@ -38,3 +38,13 @@ Vài dòng.
 ```
 
 Trước khi phát hành, xoá các sản phẩm `sample: true` và ảnh của chúng.
+
+## Quản trị (`/admin`)
+
+1. Làm theo `supabase/README.md` để có database và tài khoản admin.
+2. Chép `.env.example` thành `.env`, điền `PUBLIC_SUPABASE_URL` và `PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Không điền secret key.
+3. Chạy `pnpm run dev`, mở `http://localhost:4321/admin/` và đăng nhập.
+
+Ở đây thêm, sửa, đăng, ẩn sản phẩm và tải ảnh. Ảnh được vẽ lại thành JPEG trên trình duyệt trước khi tải lên, nên không còn vị trí chụp.
+
+Trang khách hiện vẫn đọc từ file Markdown: sản phẩm đăng trong `/admin` chưa hiện ở trang khách.

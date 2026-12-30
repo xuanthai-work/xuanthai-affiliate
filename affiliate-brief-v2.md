@@ -20,22 +20,22 @@ Thay cho phạm vi Phase 0–2 của `affiliate-project-init.html`. File cũ gi�
 | Danh mục (`/danh-muc/<slug>`) | Chỉ hiện danh mục đã có sản phẩm |
 | Giới thiệu, Chính sách riêng tư | Công bố affiliate, thông tin liên hệ |
 
-Admin: đăng nhập, thêm/sửa/ẩn sản phẩm, tải ảnh, nhập Excel, bấm "Đăng" để build lại trang khách.
+Admin: đăng nhập, thêm/sửa/ẩn sản phẩm, tải ảnh, nhập Excel. Bấm "Đăng" là trang khách tự hiện trong khoảng 1 phút.
 
 Không làm: tự lấy dữ liệu từ Shopee, job đồng bộ, hiển thị giá, Lazada/TikTok Shop.
 
-Thứ tự làm: database và phân quyền → admin → trang khách đọc từ database và deploy → nhập Excel → trang bio và thiết kế giao diện.
+Thứ tự làm: database và phân quyền → admin → trang khách đọc từ database → deploy → nhập Excel → trang bio và thiết kế giao diện.
 
 ## Kỹ thuật
 
-- Astro, trang khách xuất tĩnh. Admin và phần có hiệu ứng dùng React trong Astro.
+- Astro build tĩnh; trang khách và admin viết bằng React, đọc Supabase từ trình duyệt.
 - Supabase Free: Postgres, Auth, Storage cho ảnh. Phân quyền bằng RLS.
-- Deploy: Cloudflare Workers Static Assets, gói Free.
+- Host file tĩnh: chưa chốt. Đề xuất Cloudflare (cho dùng thương mại); Vercel Hobby chỉ cho phi thương mại.
 - Đo lượt xem và nguồn truy cập: Cloudflare Web Analytics.
 
 ## Thêm một sản phẩm
 
-Vào `/admin`, nhập tên, danh mục, ảnh tự chụp, nhận xét, link Custom Link, rồi bấm "Đăng". Cho tới khi admin chạy được, dữ liệu vẫn là file Markdown.
+Vào `/admin`, nhập tên, danh mục, ảnh tự chụp, nhận xét, link Custom Link, rồi bấm "Đăng".
 
 ## Quy định phải giữ
 

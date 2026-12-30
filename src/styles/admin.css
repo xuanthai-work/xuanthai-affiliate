@@ -1,0 +1,236 @@
+:root {
+  color-scheme: light;
+  --ink: #1d2420;
+  --muted: #5b665f;
+  --line: #c3ccc5;
+  --bg: #fafbf9;
+  --accent: #1f5f4a;
+  --error: #a32020;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.5 system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.login {
+  max-width: 400px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.bar h1 {
+  margin: 0;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+/* Chữ 16px trở lên để iPhone không tự phóng to khi chạm vào ô nhập. */
+input,
+select,
+textarea,
+button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 4px;
+  padding: 9px 12px;
+  font-weight: 400;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  padding: 8px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled,
+fieldset:disabled button {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+ul.error {
+  padding-left: 20px;
+}
+
+.notice {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #dcefe5;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 0 12px;
+  margin-top: 16px;
+}
+
+.products,
+.images {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.products li {
+  margin-bottom: 8px;
+}
+
+.products button {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.products img,
+.no-image {
+  flex: none;
+  width: 80px;
+  height: 80px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.no-image {
+  display: grid;
+  place-items: center;
+  background: #edf0ed;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.product-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.status {
+  padding: 0 8px;
+  border-radius: 4px;
+  background: #e4e8e5;
+  font-size: 0.85rem;
+}
+
+.status.published {
+  background: #cfe9db;
+}
+
+.status.draft {
+  background: #fff1cc;
+}
+
+.images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.images li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.images img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.first {
+  display: grid;
+  min-height: 44px;
+  place-items: center;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions button {
+  flex: 1 1 130px;
+}

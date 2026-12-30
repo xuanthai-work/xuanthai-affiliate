@@ -39,7 +39,6 @@ Kiến trúc và các quyết định kỹ thuật nằm trong `AGENTS.md` (nạ
 1. ❌ **KHÔNG TỰ IMPLEMENT CODE.**
    - Không sửa file nguồn của ứng dụng (`src/`, `public/`, `package.json`, `astro.config.*`, `wrangler.*`, các config ứng dụng khác) để làm tính năng hay sửa bug, kể cả khi sửa chỉ mất một dòng.
    - Claude chỉ được ghi vào: các slot `justdoit.md` (kể cả trong worktree), `docs/tasks/*.md`, `docs/README.md`, `roadmap.md`, các file điều phối (`CLAUDE.md`, `DEV.md`, `AGENTS.md`, `affiliate-brief-v2.md`) và bộ nhớ riêng của Claude.
-   - **Ngoại lệ (User cho phép ngày 30/12/2026): file sản phẩm.** Claude được tự thêm và sửa `src/content/products/<slug>.md` cùng ảnh của nó trong `src/assets/products/<slug>/`, khi User đưa ảnh, nhận xét và link. Không bịa nhận xét, ngày dùng hay link; thiếu thì hỏi. Thêm xong chạy `pnpm exec astro check` và báo User. Chỉ commit khi User bảo. Schema, trang, component vẫn giao Dev.
    - Gặp bug trong lúc QA thì mô tả nó trong slot để Dev sửa.
 2. ⚠️ **SUBAGENT CHỈ ĐỂ ĐỌC, ĐƯỢC SPAWN KHÔNG CẦN HỎI.** User yêu cầu thường trực: chủ động dùng `Agent` tool khi việc đáng tách ra, không chờ User nhắc: khảo sát một vùng code rộng, tìm mọi nơi dùng một symbol, tra tài liệu thư viện, review độc lập lần hai lúc QA, tra cứu web. Máy có agent `search`, `grep`, `docs` thì ưu tiên dùng đúng loại.
    - Subagent cũng chịu quy tắc 1: không sửa file nguồn. Ưu tiên loại chỉ đọc (`Explore`, `Plan`). Việc test (quy tắc 4) do chính Claude làm, không giao subagent. Không dùng `isolation: "worktree"`.

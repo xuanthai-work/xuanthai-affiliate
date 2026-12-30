@@ -15,10 +15,16 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "astro": "^7"
+    "@astrojs/react": "^7.1.11",
+    "@supabase/supabase-js": "^2.121.0",
+    "astro": "^7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
     "prettier": "^3.10.3",

@@ -1,0 +1,279 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { useRef, useState, type ChangeEvent } from 'react';
+import { categories, categorySlugs, type CategorySlug } from '../../data/categories';
+import { toJpeg } from '../../lib/image';
+import {
+  findProblems,
+  slugify,
+  statusLabels,
+  toFormValues,
+  toRow,
+  type FormValues,
+  type Product,
+  type Status,
+} from '../../lib/product-form';
+import { bucket, imageUrl } from './storage';
+
+interface Props {
+  db: SupabaseClient;
+  /** `null` là thêm mới. */
+  product: Product | null;
+  onSaved: (product: Product, message: string) => void;
+  onCancel: () => void;
+}
+
+interface FormImage {
+  path: string;
+  url: string;
+  /** Có giá trị khi ảnh chưa được tải lên. */
+  blob?: Blob;
+}
+
+const savedMessages: Record<Status, string> = {
+  draft: 'Đã lưu nháp',
+  published: 'Đã đăng',
+  hidden: 'Đã ẩn',
+};
+
+function describeError(error: { code?: string; message: string }): string {
+  if (error.code === '23505') return 'Slug đã có';
+  if (error.code === '42501') {
+    return 'Không có quyền ghi, có thể phiên đăng nhập đã hết. Mở /admin ở tab khác để đăng nhập lại, rồi quay lại đây lưu.';
+  }
+  return `Không lưu được: ${error.message}`;
+}
+
+export default function ProductForm({ db, product, onSaved, onCancel }: Props) {
+  const [values, setValues] = useState<FormValues>(() => toFormValues(product));
+  const [autoSlug, setAutoSlug] = useState(product === null);
+  const [images, setImages] = useState<FormImage[]>(
+    () => product?.images.map((path) => ({ path, url: imageUrl(db, path) })) ?? [],
+  );
+  const [errors, setErrors] = useState<string[]>([]);
+  const [busy, setBusy] = useState('');
+  // Mọi ảnh của form này đang nằm trong bucket, để dọn những ảnh không dùng nữa.
+  const stored = useRef(new Set(product?.images));
+
+  function set<K extends keyof FormValues>(name: K, value: FormValues[K]) {
+    setValues((current) => ({ ...current, [name]: value }));
+  }
+
+  function changeTitle(title: string) {
+    setValues((current) => ({
+      ...current,
+      title,
+      slug: autoSlug ? slugify(title) : current.slug,
+    }));
+  }
+
+  function changeSlug(slug: string) {
+    // Xoá trắng slug khi thêm mới thì quay lại tự sinh từ tên.
+    setAutoSlug(product === null && slug === '');
+    set('slug', slug);
+  }
+
+  async function addImages(event: ChangeEvent<HTMLInputElement>) {
+    const files = [...(event.target.files ?? [])];
+    event.target.value = '';
+    setBusy('Đang xử lý ảnh…');
+    const problems: string[] = [];
+    // Lần lượt từng ảnh để điện thoại không hết bộ nhớ.
+    for (const file of files) {
+      try {
+        const blob = await toJpeg(file);
+        const image = { path: `${crypto.randomUUID()}.jpg`, url: URL.createObjectURL(blob), blob };
+        setImages((current) => [...current, image]);
+      } catch (error) {
+        problems.push((error as Error).message);
+      }
+    }
+    setErrors(problems);
+    setBusy('');
+  }
+
+  async function save(status: Status) {
+    const problems = findProblems(values, images.length, status);
+    setErrors(problems);
+    if (problems.length > 0) return;
+
+    setBusy('Đang lưu…');
+    try {
+      for (const { path, blob } of images) {
+        // Lần lưu trước có thể đã tải ảnh này lên rồi mới lỗi.
+        if (!blob || stored.current.has(path)) continue;
+        const { error } = await bucket(db).upload(path, blob, { contentType: 'image/jpeg' });
+        if (error) {
+          setErrors([`Không tải được ảnh lên: ${error.message}`]);
+          return;
+        }
+        stored.current.add(path);
+      }
+
+      const paths = images.map((image) => image.path);
+      const row = toRow(values, paths, status, product?.published_at ?? null);
+      const table = db.from('products');
+      const { data, error } = await (
+        product ? table.update(row).eq('id', product.id) : table.insert(row)
+      )
+        .select()
+        .single();
+      if (error) {
+        setErrors([describeError(error)]);
+        return;
+      }
+
+      const unused = [...stored.current].filter((path) => !paths.includes(path));
+      const removal = unused.length > 0 ? await bucket(db).remove(unused) : null;
+      onSaved(
+        data as Product,
+        savedMessages[status] + (removal?.error ? ', nhưng chưa xoá được ảnh cũ trong kho' : ''),
+      );
+    } catch (error) {
+      setErrors([`Không lưu được: ${(error as Error).message}`]);
+    } finally {
+      setBusy('');
+    }
+  }
+
+  return (
+    <main>
+      <h1>{product ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}</h1>
+      {product && (
+        <p>
+          Đang ở trạng thái: <strong>{statusLabels[product.status]}</strong>
+          {product.status === 'published' && '. Bấm "Đăng" để lưu thay đổi và vẫn đăng.'}
+        </p>
+      )}
+      <form onSubmit={(event) => event.preventDefault()}>
+        <fieldset disabled={busy !== ''}>
+          <label>
+            Tên
+            <input value={values.title} onChange={(event) => changeTitle(event.target.value)} />
+          </label>
+          <label>
+            Slug
+            <input
+              value={values.slug}
+              autoCapitalize="none"
+              spellCheck={false}
+              onChange={(event) => changeSlug(event.target.value)}
+            />
+          </label>
+          <label>
+            Danh mục
+            <select
+              value={values.category}
+              onChange={(event) => set('category', event.target.value as CategorySlug | '')}
+            >
+              <option value="">Chọn danh mục</option>
+              {categorySlugs.map((slug) => (
+                <option key={slug} value={slug}>
+                  {categories[slug]}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            Ảnh (chọn được nhiều ảnh)
+            <input type="file" accept="image/*" multiple onChange={addImages} />
+          </label>
+          {images.length > 0 && (
+            <ul className="images">
+              {images.map((image, index) => (
+                <li key={image.path}>
+                  <img src={image.url} alt={`Ảnh ${index + 1}`} />
+                  {index === 0 ? (
+                    <span className="first">Ảnh đầu</span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setImages([image, ...images.filter((item) => item !== image)])}
+                    >
+                      Đưa lên đầu
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setImages(images.filter((item) => item !== image))}
+                  >
+                    Xoá ảnh
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <label>
+            Link affiliate
+            <input
+              type="url"
+              inputMode="url"
+              placeholder="https://s.shopee.vn/..."
+              value={values.affiliate_url}
+              onChange={(event) => set('affiliate_url', event.target.value)}
+            />
+          </label>
+          <label>
+            Dùng từ (năm-tháng)
+            <input
+              type="month"
+              placeholder="2025-03"
+              value={values.used_since}
+              onChange={(event) => set('used_since', event.target.value)}
+            />
+          </label>
+          <label>
+            Điểm được (mỗi dòng một ý)
+            <textarea
+              rows={4}
+              value={values.pros}
+              onChange={(event) => set('pros', event.target.value)}
+            />
+          </label>
+          <label>
+            Điểm chưa được (mỗi dòng một ý)
+            <textarea
+              rows={4}
+              value={values.cons}
+              onChange={(event) => set('cons', event.target.value)}
+            />
+          </label>
+          <label>
+            Hợp với ai và nhận xét
+            <textarea
+              rows={8}
+              value={values.body}
+              onChange={(event) => set('body', event.target.value)}
+            />
+          </label>
+
+          {errors.length > 0 && (
+            <ul className="error" role="alert">
+              {errors.map((message) => (
+                <li key={message}>{message}</li>
+              ))}
+            </ul>
+          )}
+          <p role="status">{busy}</p>
+          <div className="actions">
+            <button type="button" className="primary" onClick={() => void save('published')}>
+              Đăng
+            </button>
+            <button type="button" onClick={() => void save('draft')}>
+              Lưu nháp
+            </button>
+            {product?.status === 'published' && (
+              <button type="button" onClick={() => void save('hidden')}>
+                Ẩn
+              </button>
+            )}
+            <button type="button" onClick={onCancel}>
+              Huỷ
+            </button>
+          </div>
+        </fieldset>
+      </form>
+    </main>
+  );
+}
