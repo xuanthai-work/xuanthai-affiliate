@@ -7,3 +7,4 @@ Tài liệu dự án. Task đã nghiệm thu PASS được lưu trong `tasks/`.
 | Task ID | Tên task | Ngày | Kết quả | Link |
 | :------ | :------- | :--- | :------ | :--- |
 | TASK-001 | Khung site Astro | 30/12/2026 | **PASS** | [chi tiết](tasks/task-001-astro-skeleton.md) |
+| TASK-002 | Schema Supabase và phân quyền | 30/12/2026 | **PASS** | [chi tiết](tasks/task-002-supabase-schema.md) |

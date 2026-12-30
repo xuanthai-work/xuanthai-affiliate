@@ -5,8 +5,10 @@ Thay cho phạm vi Phase 0–2 của `affiliate-project-init.html`. File cũ gi�
 ## Đã chốt
 
 - Đa ngách: những món chủ site đã dùng và thấy ổn.
-- Khách đến từ nhiều kênh, vào website, rồi bấm link sang Shopee.
-- Tài khoản chưa có quyền Open API (AppID, API key trống).
+- Khách đến từ nhiều kênh, vào website, rồi bấm link sang Shopee. Khách không cần đăng nhập.
+- Chủ site đăng nhập `/admin` để quản lý sản phẩm (chốt lại 30/12/2026).
+- Trang bio (`xuanthai-tiktok`) sau này viết lại thành trang chủ trong repo này.
+- Tài khoản chưa có quyền Open API: sản phẩm nhập tay hoặc từ file Excel của chủ site.
 - Chi phí hạ tầng 0 đồng.
 
 ## Phạm vi bản đầu
@@ -18,21 +20,22 @@ Thay cho phạm vi Phase 0–2 của `affiliate-project-init.html`. File cũ gi�
 | Danh mục (`/danh-muc/<slug>`) | Chỉ hiện danh mục đã có sản phẩm |
 | Giới thiệu, Chính sách riêng tư | Công bố affiliate, thông tin liên hệ |
 
-Không làm: database, đăng nhập, trang admin, job đồng bộ, hiển thị giá, Lazada/TikTok Shop.
+Admin: đăng nhập, thêm/sửa/ẩn sản phẩm, tải ảnh, nhập Excel, bấm "Đăng" để build lại trang khách.
+
+Không làm: tự lấy dữ liệu từ Shopee, job đồng bộ, hiển thị giá, Lazada/TikTok Shop.
+
+Thứ tự làm: database và phân quyền → admin → trang khách đọc từ database và deploy → nhập Excel → trang bio và thiết kế giao diện.
 
 ## Kỹ thuật
 
-- Astro, xuất tĩnh. Mỗi sản phẩm là một file Markdown, có kiểm tra trường bắt buộc khi build.
+- Astro, trang khách xuất tĩnh. Admin và phần có hiệu ứng dùng React trong Astro.
+- Supabase Free: Postgres, Auth, Storage cho ảnh. Phân quyền bằng RLS.
 - Deploy: Cloudflare Workers Static Assets, gói Free.
 - Đo lượt xem và nguồn truy cập: Cloudflare Web Analytics.
 
-Trường của một sản phẩm: `title`, `slug`, `category`, `images`, `affiliate_url`, `used_since`, `pros`, `cons`, `published_at`.
-
 ## Thêm một sản phẩm
 
-1. Chụp ảnh, viết vài dòng nhận xét thật.
-2. Tạo link bằng Custom Link, đặt Sub_id1 = `web`, Sub_id2 = tên sản phẩm (chỉ chữ và số).
-3. Thêm một file, build, deploy.
+Vào `/admin`, nhập tên, danh mục, ảnh tự chụp, nhận xét, link Custom Link, rồi bấm "Đăng". Cho tới khi admin chạy được, dữ liệu vẫn là file Markdown.
 
 ## Quy định phải giữ
 
@@ -44,7 +47,7 @@ Trường của một sản phẩm: `title`, `slug`, `category`, `images`, `affi
 ## Để sau
 
 - Biết kênh nào ra đơn: tạo riêng link cho từng kênh. Bản đầu chỉ biết sản phẩm nào ra đơn, và kênh nào đưa khách vào site.
-- Admin, Supabase, đồng bộ: khi có Open API, hoặc khi sửa file bằng tay đã thành gánh nặng.
+- Đồng bộ tự động: khi có Open API.
 
 ## Còn thiếu
 
