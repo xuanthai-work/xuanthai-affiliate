@@ -12,5 +12,5 @@ Phạm vi sản phẩm nằm trong `affiliate-brief-v2.md`. `affiliate-project-i
 - Ảnh và mô tả là của chủ site, không lấy từ Shopee; không hiển thị giá; không dùng logo hay tên Shopee làm thương hiệu (điều khoản Affiliate).
 - Trang có link affiliate phải ghi rõ site nhận hoa hồng; link ra ngoài dùng `rel="sponsored nofollow noopener noreferrer"`.
 - Chỉ Shopee, không thêm sàn đối thủ (Lazada, TikTok Shop).
-- Chi phí hạ tầng 0 đồng. Host file tĩnh chưa chốt (Cloudflare cho dùng thương mại; Vercel Hobby thì không). Cloudflare Workers chỉ dùng khi thật sự cần.
+- Chi phí hạ tầng 0 đồng. Host: Cloudflare Workers Static Assets gói Free (cho dùng thương mại), chỉ phục vụ file tĩnh, chưa có mã Worker.
 - Giao diện tiếng Việt, ưu tiên mobile.

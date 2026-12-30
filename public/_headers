@@ -1,0 +1,11 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+
+/admin/*
+  X-Robots-Tag: noindex
+
+# Tên file có mã băm nội dung, đổi nội dung là đổi tên.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

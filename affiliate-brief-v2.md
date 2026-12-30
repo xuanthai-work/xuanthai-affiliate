@@ -30,7 +30,7 @@ Thứ tự làm: database và phân quyền → admin → trang khách đọc t�
 
 - Astro build tĩnh; trang khách và admin viết bằng React, đọc Supabase từ trình duyệt.
 - Supabase Free: Postgres, Auth, Storage cho ảnh. Phân quyền bằng RLS.
-- Host file tĩnh: chưa chốt. Đề xuất Cloudflare (cho dùng thương mại); Vercel Hobby chỉ cho phi thương mại.
+- Host: Cloudflare Workers Static Assets, gói Free.
 - Đo lượt xem và nguồn truy cập: Cloudflare Web Analytics.
 
 ## Thêm một sản phẩm

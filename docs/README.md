@@ -10,3 +10,4 @@ Tài liệu dự án. Task đã nghiệm thu PASS được lưu trong `tasks/`.
 | TASK-002 | Schema Supabase và phân quyền | 30/12/2026 | **PASS** | [chi tiết](tasks/task-002-supabase-schema.md) |
 | TASK-003 | Trang quản trị sản phẩm | 30/12/2026 | **PASS** | [chi tiết](tasks/task-003-admin-products.md) |
 | TASK-004 | Trang khách đọc từ database | 30/12/2026 | **PASS** | [chi tiết](tasks/task-004-public-from-db.md) |
+| TASK-005 | Cấu hình deploy Cloudflare | 30/12/2026 | **PASS** | [chi tiết](tasks/task-005-cloudflare-config.md) |
