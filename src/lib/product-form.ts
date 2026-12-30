@@ -17,9 +17,6 @@ export interface Product {
   category: CategorySlug;
   images: string[];
   affiliate_url: string | null;
-  used_since: string | null;
-  pros: string[];
-  cons: string[];
   body: string;
   status: Status;
   published_at: string | null;
@@ -27,34 +24,23 @@ export interface Product {
   updated_at: string;
 }
 
-/** Giá trị các ô nhập, trừ ảnh. `pros` và `cons` mỗi dòng một ý. */
+/** Giá trị các ô nhập, trừ ảnh. */
 export interface FormValues {
   title: string;
   slug: string;
   category: CategorySlug | '';
   affiliate_url: string;
-  used_since: string;
-  pros: string;
-  cons: string;
   body: string;
 }
 
 // Các mẫu này phải khớp với ràng buộc trong supabase/migrations/0001_products.sql.
 export const slugPattern = /^[a-z0-9-]+$/;
 export const affiliateUrlPattern = /^https:\/\/(s\.)?shopee\.vn\//;
-export const usedSincePattern = /^\d{4}-(0[1-9]|1[0-2])$/;
 
 export function slugify(title: string): string {
   return normalize(title)
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
-}
-
-export function splitLines(text: string): string[] {
-  return text
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean);
 }
 
 export function toFormValues(product: Product | null): FormValues {
@@ -63,9 +49,6 @@ export function toFormValues(product: Product | null): FormValues {
     slug: product?.slug ?? '',
     category: product?.category ?? '',
     affiliate_url: product?.affiliate_url ?? '',
-    used_since: product?.used_since ?? '',
-    pros: product?.pros.join('\n') ?? '',
-    cons: product?.cons.join('\n') ?? '',
     body: product?.body ?? '',
   };
 }
@@ -74,7 +57,6 @@ export function toFormValues(product: Product | null): FormValues {
 export function findProblems(values: FormValues, imageCount: number, status: Status): string[] {
   const problems: string[] = [];
   const url = values.affiliate_url.trim();
-  const usedSince = values.used_since.trim();
 
   if (!values.title.trim()) problems.push('Thiếu tên');
   if (!values.slug) problems.push('Thiếu slug');
@@ -83,16 +65,11 @@ export function findProblems(values: FormValues, imageCount: number, status: Sta
   if (url && !affiliateUrlPattern.test(url)) {
     problems.push('Link phải bắt đầu bằng https://shopee.vn/ hoặc https://s.shopee.vn/');
   }
-  if (usedSince && !usedSincePattern.test(usedSince)) {
-    problems.push('Dùng từ phải có dạng YYYY-MM, ví dụ 2025-03');
-  }
 
   if (status === 'published') {
     if (imageCount === 0) problems.push('Thiếu ảnh');
     if (!url) problems.push('Thiếu link affiliate');
-    if (!usedSince) problems.push('Thiếu dùng từ');
-    if (splitLines(values.pros).length === 0) problems.push('Thiếu điểm được');
-    if (splitLines(values.cons).length === 0) problems.push('Thiếu điểm chưa được');
+    if (!values.body.trim()) problems.push('Thiếu mô tả');
   }
   return problems;
 }
@@ -110,9 +87,6 @@ export function toRow(
     category: values.category,
     images,
     affiliate_url: values.affiliate_url.trim() || null,
-    used_since: values.used_since.trim() || null,
-    pros: splitLines(values.pros),
-    cons: splitLines(values.cons),
     body: values.body.trim(),
     status,
     published_at: publishedAt ?? (status === 'published' ? new Date().toISOString() : null),

@@ -13,3 +13,4 @@ Tài liệu dự án. Task đã nghiệm thu PASS được lưu trong `tasks/`.
 | TASK-005 | Cấu hình deploy Cloudflare | 30/12/2026 | **PASS** | [chi tiết](tasks/task-005-cloudflare-config.md) |
 | TASK-006 | Giao diện trẻ trung | 30/12/2026 | **PASS** | [chi tiết](tasks/task-006-playful-ui.md) |
 | TASK-007 | Chân trang gọn hơn | 30/12/2026 | **PASS** | [chi tiết](tasks/task-007-compact-footer.md) |
+| TASK-008 | Rút gọn thông tin sản phẩm | 30/12/2026 | **PASS** | [chi tiết](tasks/task-008-simplify-product-fields.md) |

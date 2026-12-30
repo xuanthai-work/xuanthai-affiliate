@@ -17,7 +17,7 @@ Thay cho phạm vi Phase 0–2 của `affiliate-project-init.html`. File cũ gi�
 | Trang | Nội dung |
 | --- | --- |
 | Trang chủ | Sản phẩm mới đăng, lọc theo danh mục, tìm kiếm trên danh sách |
-| Sản phẩm (`/san-pham/<slug>`) | Ảnh tự chụp, đã dùng bao lâu, điểm được, điểm chưa được, hợp với ai, nút "Xem giá trên Shopee" |
+| Sản phẩm (`/san-pham/<slug>`) | Ảnh tự chụp, mô tả, nút "Xem giá trên Shopee" |
 | Danh mục (`/danh-muc/<slug>`) | Chỉ hiện danh mục đã có sản phẩm |
 | Giới thiệu, Chính sách riêng tư | Công bố affiliate, thông tin liên hệ |
 
@@ -36,7 +36,7 @@ Thứ tự làm: database và phân quyền → admin → trang khách đọc t�
 
 ## Thêm một sản phẩm
 
-Vào `/admin`, nhập tên, danh mục, ảnh tự chụp, nhận xét, link Custom Link, rồi bấm "Đăng".
+Vào `/admin`, nhập tên, danh mục, ảnh tự chụp, mô tả, link Custom Link, rồi bấm "Đăng".
 
 ## Quy định phải giữ
 

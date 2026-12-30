@@ -9,10 +9,10 @@ insert into auth.users (id) values
 insert into public.admin_users (user_id) values ('00000000-0000-4000-8000-00000000000a');
 
 insert into public.products
-  (slug, title, category, images, affiliate_url, used_since, pros, cons, status, published_at)
+  (slug, title, category, images, affiliate_url, body, status, published_at)
 values
-  ('rls-check-published', 'Thử', 'suc-khoe', '{a.webp}', 'https://shopee.vn/', '2025-01', '{a}', '{b}', 'published', now()),
-  ('rls-check-hidden', 'Thử', 'suc-khoe', '{a.webp}', 'https://shopee.vn/', '2025-01', '{a}', '{b}', 'hidden', now());
+  ('rls-check-published', 'Thử', 'suc-khoe', '{a.webp}', 'https://shopee.vn/', 'Mô tả', 'published', now()),
+  ('rls-check-hidden', 'Thử', 'suc-khoe', '{a.webp}', 'https://shopee.vn/', 'Mô tả', 'hidden', now());
 insert into public.products (slug, title, category) values ('rls-check-draft', 'Thử', 'suc-khoe');
 
 -- Khách -----------------------------------------------------------------------
@@ -144,8 +144,8 @@ begin
   end if;
 
   begin
-    update public.products set cons = '{}' where slug = 'rls-check-published';
-    raise exception 'RLS check: sản phẩm published thiếu cons phải bị từ chối';
+    update public.products set body = ' ' where slug = 'rls-check-published';
+    raise exception 'RLS check: sản phẩm published thiếu mô tả phải bị từ chối';
   exception when check_violation then null;
   end;
 

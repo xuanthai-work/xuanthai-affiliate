@@ -4,8 +4,7 @@ import type { Product } from './product-form';
 import { matches } from './search';
 
 export type ListedProduct = Pick<Product, 'slug' | 'title' | 'category' | 'images'>;
-export type ProductDetail = ListedProduct &
-  Pick<Product, 'affiliate_url' | 'used_since' | 'pros' | 'cons' | 'body'>;
+export type ProductDetail = ListedProduct & Pick<Product, 'affiliate_url' | 'body'>;
 
 // Không import từ supabase.ts: file đó tạo client có giữ phiên của admin.
 const url = import.meta.env.PUBLIC_SUPABASE_URL;
@@ -40,7 +39,7 @@ export async function fetchProducts(db: Client): Promise<ListedProduct[]> {
 export async function fetchProduct(db: Client, slug: string): Promise<ProductDetail | null> {
   const { data } = await db
     .from('products')
-    .select('slug, title, category, images, affiliate_url, used_since, pros, cons, body')
+    .select('slug, title, category, images, affiliate_url, body')
     .eq('status', 'published')
     .eq('slug', slug)
     .maybeSingle()

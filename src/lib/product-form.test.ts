@@ -5,10 +5,8 @@ import {
   findProblems,
   slugify,
   slugPattern,
-  splitLines,
   toFormValues,
   toRow,
-  usedSincePattern,
   type FormValues,
 } from './product-form';
 
@@ -21,9 +19,7 @@ const draft: FormValues = {
 const complete: FormValues = {
   ...draft,
   affiliate_url: 'https://s.shopee.vn/abc',
-  used_since: '2025-03',
-  pros: 'Sáng',
-  cons: 'Dây ngắn',
+  body: 'Sáng, dây hơi ngắn.',
 };
 
 describe('slugify', () => {
@@ -34,10 +30,6 @@ describe('slugify', () => {
   it('không để dấu gạch ở đầu và cuối', () => {
     expect(slugify('  (Mới) Balo! ')).toBe('moi-balo');
   });
-});
-
-it('splitLines bỏ dòng trống và khoảng trắng thừa', () => {
-  expect(splitLines('  Nhẹ \r\n\n   \nBền')).toEqual(['Nhẹ', 'Bền']);
 });
 
 describe('findProblems', () => {
@@ -54,13 +46,9 @@ describe('findProblems', () => {
     expect(findProblems(draft, 0, 'published')).toEqual([
       'Thiếu ảnh',
       'Thiếu link affiliate',
-      'Thiếu dùng từ',
-      'Thiếu điểm được',
-      'Thiếu điểm chưa được',
+      'Thiếu mô tả',
     ]);
-    expect(findProblems({ ...complete, cons: ' \n ' }, 1, 'published')).toEqual([
-      'Thiếu điểm chưa được',
-    ]);
+    expect(findProblems({ ...complete, body: ' \n ' }, 1, 'published')).toEqual(['Thiếu mô tả']);
     expect(findProblems(complete, 1, 'published')).toEqual([]);
   });
 
@@ -72,18 +60,12 @@ describe('findProblems', () => {
   ])('từ chối link %s kể cả khi lưu nháp', (affiliate_url) => {
     expect(findProblems({ ...draft, affiliate_url }, 0, 'draft')).toHaveLength(1);
   });
-
-  it('từ chối tháng không có thật', () => {
-    expect(findProblems({ ...draft, used_since: '2025-13' }, 0, 'draft')).toHaveLength(1);
-  });
 });
 
 describe('toRow', () => {
   it('ô trống thành null', () => {
     expect(toRow(draft, [], 'draft', null)).toMatchObject({
       affiliate_url: null,
-      used_since: null,
-      pros: [],
       published_at: null,
     });
   });
@@ -99,7 +81,6 @@ describe('toRow', () => {
 it.each([
   ['slug', slugPattern],
   ['affiliate_url', affiliateUrlPattern],
-  ['used_since', usedSincePattern],
 ])('mẫu kiểm %s khớp với migration', (column, pattern) => {
   const inSql = migration.match(new RegExp(`check \\(${column} ~ '([^']+)'\\)`))?.[1] ?? '';
   expect(pattern.source).toBe(new RegExp(inSql).source);

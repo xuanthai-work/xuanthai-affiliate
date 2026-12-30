@@ -235,32 +235,7 @@ export default function ProductForm({ db, product, onSaved, onCancel }: Props) {
             />
           </label>
           <label>
-            Dùng từ (năm-tháng)
-            <input
-              type="month"
-              placeholder="2025-03"
-              value={values.used_since}
-              onChange={(event) => set('used_since', event.target.value)}
-            />
-          </label>
-          <label>
-            Điểm được (mỗi dòng một ý)
-            <textarea
-              rows={4}
-              value={values.pros}
-              onChange={(event) => set('pros', event.target.value)}
-            />
-          </label>
-          <label>
-            Điểm chưa được (mỗi dòng một ý)
-            <textarea
-              rows={4}
-              value={values.cons}
-              onChange={(event) => set('cons', event.target.value)}
-            />
-          </label>
-          <label>
-            Hợp với ai và nhận xét
+            Mô tả
             <textarea
               rows={8}
               value={values.body}

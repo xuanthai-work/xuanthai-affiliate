@@ -47,7 +47,7 @@ function Detail({ db }: { db: SupabaseClient }) {
     );
   }
 
-  const { title, category, images, affiliate_url, used_since, pros, cons, body } = product;
+  const { title, category, images, affiliate_url, body } = product;
   return (
     <article className="product">
       <Reveal className="product-photos">
@@ -59,21 +59,10 @@ function Detail({ db }: { db: SupabaseClient }) {
             <a href={`/?danh-muc=${category}`}>{categories[category]}</a>
           </p>
           <h1>{title}</h1>
-          {used_since && (
-            <p className="used-since">Đã dùng từ {used_since.split('-').reverse().join('/')}</p>
-          )}
-        </Reveal>
-        <Reveal className="points good">
-          <h2>Điểm được</h2>
-          <Points lines={pros} icon="M5 13l4.5 4.5L19 7" />
-        </Reveal>
-        <Reveal className="points bad">
-          <h2>Điểm chưa được</h2>
-          <Points lines={cons} icon="M6 12h12" />
         </Reveal>
         {body && (
           <Reveal>
-            <h2>Hợp với ai và nhận xét</h2>
+            <h2>Mô tả</h2>
             <p className="body">{body}</p>
           </Reveal>
         )}
@@ -108,19 +97,6 @@ function Reveal({ className, children }: { className?: string; children: ReactNo
     >
       {children}
     </m.div>
-  );
-}
-
-function Points({ lines, icon }: { lines: string[]; icon: string }) {
-  return (
-    <ul>
-      {lines.map((line, index) => (
-        <li key={index}>
-          <Icon path={icon} />
-          <span>{line}</span>
-        </li>
-      ))}
-    </ul>
   );
 }
 
