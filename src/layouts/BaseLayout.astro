@@ -1,0 +1,42 @@
+---
+import { site } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | ${site.name}` : site.name}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="wrap">
+      <a class="brand" href="/">
+        {site.name}
+      </a>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <p>
+        Website có thể nhận hoa hồng khi bạn mua qua liên kết. Giá và tình trạng sản phẩm do Shopee
+        và người bán cung cấp.
+      </p>
+      <nav>
+        <a href="/gioi-thieu/">Giới thiệu</a>
+        <a href="/chinh-sach-rieng-tu/">Chính sách riêng tư</a>
+      </nav>
+    </footer>
+  </body>
+</html>

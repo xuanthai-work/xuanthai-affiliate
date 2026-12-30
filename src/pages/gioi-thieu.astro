@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Giới thiệu">
+  <h1>Giới thiệu</h1>
+  <p>Trang này ghi lại những món mình đã tự dùng và thấy ổn, kèm cả điểm chưa được.</p>
+  <p>
+    Khi bạn bấm nút sang Shopee rồi mua hàng, mình có thể nhận hoa hồng. Trang không bán hàng và
+    không xử lý đơn: thanh toán, giao hàng, đổi trả đều làm với Shopee và người bán.
+  </p>
+  {site.contactEmail && (
+    <p>
+      Liên hệ: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+    </p>
+  )}
+</BaseLayout>

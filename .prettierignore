@@ -1,0 +1,9 @@
+dist/
+.astro/
+docs/
+.remember/
+.claude/
+*.html
+/*.md
+justdoit.md
+pnpm-lock.yaml

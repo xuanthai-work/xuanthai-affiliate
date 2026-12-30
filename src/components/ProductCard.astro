@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { categories } from '../data/categories';
+
+interface Props {
+  product: CollectionEntry<'products'>;
+}
+
+const { data } = Astro.props.product;
+---
+
+<li class="card" data-title={data.title}>
+  <a href={`/san-pham/${data.slug}/`}>
+    <Image src={data.images[0]} alt={data.title} width={480} height={360} />
+    <span class="card-title">{data.title}</span>
+    <span class="muted">{categories[data.category]}</span>
+    {data.sample && <span class="badge">Dữ liệu mẫu</span>}
+  </a>
+</li>

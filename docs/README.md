@@ -1,0 +1,9 @@
+# Documentation — Affiliate
+
+Tài liệu dự án. Task đã nghiệm thu PASS được lưu trong `tasks/`.
+
+## Task History
+
+| Task ID | Tên task | Ngày | Kết quả | Link |
+| :------ | :------- | :--- | :------ | :--- |
+| TASK-001 | Khung site Astro | 30/12/2026 | **PASS** | [chi tiết](tasks/task-001-astro-skeleton.md) |

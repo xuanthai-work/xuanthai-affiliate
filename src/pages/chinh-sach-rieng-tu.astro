@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Chính sách riêng tư">
+  <h1>Chính sách riêng tư</h1>
+  <p>
+    Trang không có tài khoản, không có biểu mẫu và không yêu cầu bạn cung cấp thông tin cá nhân.
+  </p>
+  <p>
+    Khi bạn bấm liên kết sang Shopee, Shopee dùng cookie để ghi nhận đơn hàng đến từ đây. Dữ liệu đó
+    do Shopee xử lý theo chính sách của Shopee.
+  </p>
+  <p>Đơn vị cung cấp hosting có thể ghi nhật ký kỹ thuật (ví dụ địa chỉ IP) để vận hành trang.</p>
+  {site.contactEmail && (
+    <p>
+      Câu hỏi về quyền riêng tư: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+    </p>
+  )}
+</BaseLayout>
