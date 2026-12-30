@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Affiliate Store — Project Initialization Brief</title>
+<style>
+:root{color-scheme:light;--ink:#172033;--muted:#4c5a70;--line:#dce4ee;--blue:#1857ba;--paper:#fff;--bg:#f3f6fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1060px;margin:32px auto;padding:0 20px 45px}
+header{background:#142947;color:#fff;padding:36px 40px;border-radius:16px}header h1{font-size:clamp(26px,4vw,38px);line-height:1.16;margin:8px 0 14px;letter-spacing:-.8px}header p{max-width:850px;color:#e0eaff;margin:0}.eyebrow{font-size:12px;letter-spacing:1.3px;font-weight:700;text-transform:uppercase;color:#b7d5ff}
+nav,section{background:var(--paper);border:1px solid var(--line);padding:24px 30px;margin:16px 0;border-radius:12px}nav{padding:18px 30px}nav a{display:inline-block;margin:3px 16px 3px 0;color:var(--blue)}h2{margin:0 0 14px;font-size:23px;line-height:1.3;letter-spacing:-.35px}h3{font-size:17px;margin:22px 0 8px}p{margin:8px 0 12px}ul,ol{padding-left:24px;margin:8px 0 14px}li{margin:5px 0}a{color:var(--blue);overflow-wrap:anywhere}strong{font-weight:700}.callout{padding:14px 18px;border-left:4px solid #c47b12;background:#fff7e8;border-radius:6px;margin:12px 0}.note{padding:13px 17px;border-left:4px solid var(--blue);background:#edf4ff;border-radius:6px;margin:12px 0}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}th,td{padding:10px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}th{background:#eaf0f8;font-size:13px}tr:last-child td{border-bottom:0}code{font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;background:#edf1f6;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}pre{padding:18px;background:#14243c;color:#ebf3ff;overflow:auto;border-radius:8px;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;margin:12px 0}pre code{background:none;padding:0;color:inherit}small,.muted{color:var(--muted)}footer{color:var(--muted);font-size:13px;text-align:center;padding:12px} .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.step{border:1px solid var(--line);border-radius:9px;padding:13px;background:#f7faff}.step strong{display:block;color:var(--blue);margin-bottom:4px}
+@media(max-width:640px){main{margin:12px auto;padding:0 9px 25px}header{padding:26px 21px}section,nav{padding:19px 16px}.steps{grid-template-columns:1fr}th,td{padding:8px}h2{font-size:21px}}
+@media print{body{background:#fff}main{max-width:none;margin:0;padding:0}header{background:#fff;color:#172033;border:1px solid #aaa}header p,.eyebrow{color:#334155}nav{display:none}section{border:none;margin:6px 0;padding:8px 0}h2,h3{break-after:avoid}tr{break-inside:avoid}pre{background:#f0f2f5;color:#111;white-space:pre-wrap}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">Project brief · v1.0 · 30/12/2026</div><h1>Affiliate Store<br>Khởi tạo dự án</h1><p>Website giới thiệu sản phẩm Shopee Affiliate, có khu vực quản trị để tìm kiếm, nhập, phân loại và tạo liên kết tiếp thị hàng loạt. Mục tiêu vận hành trên các gói miễn phí, không phát sinh phí hạ tầng. Tài liệu này là yêu cầu triển khai dành cho Claude / coding agent, không phải ứng dụng đã được xây dựng.</p></header>
+<nav aria-label="Mục lục">
+<a href="#mission">Mục tiêu</a><a href="#cost">Free tier</a><a href="#architecture">Kiến trúc</a><a href="#features">Chức năng</a><a href="#categories">Danh mục</a><a href="#database">Database</a><a href="#integration">Shopee API</a><a href="#sync">Đồng bộ</a><a href="#security">Bảo mật</a><a href="#repo">Repository</a><a href="#deploy">Deploy</a><a href="#roadmap">Lộ trình</a><a href="#acceptance">Nghiệm thu</a><a href="#sources">Nguồn</a>
+</nav>
+
+<section id="mission"><h2>1. Mục tiêu và nguyên tắc triển khai</h2>
+<p><strong>Yêu cầu dành cho Claude:</strong> Đọc toàn bộ tài liệu trước khi viết code. Xem repository và các hướng dẫn hiện hữu trước khi thay đổi; nếu repository trống, khởi tạo mới. Triển khai theo từng phase; ưu tiên một MVP chạy được, dễ bảo trì, không dựng hạ tầng thừa. Báo cáo giả định, quyết định kỹ thuật, hạn chế và các bước cần người dùng thao tác. Không tự tạo tài khoản, mua dịch vụ, kích hoạt billing hoặc deploy thương mại nếu chưa được đồng ý.</p>
+<ul>
+<li>Website đa danh mục bằng tiếng Việt, hướng đến khách hàng Việt Nam. Người dùng xem, tìm và chọn sản phẩm, sau đó mua trên Shopee thông qua link affiliate hợp lệ.</li>
+<li>Không làm hệ thống checkout, thanh toán, vận chuyển, xử lý đơn như một sàn thương mại điện tử. Chỉ hiển thị báo cáo affiliate nếu API cung cấp và tài khoản được cấp quyền.</li>
+<li>Không bắt khách hàng đăng nhập; admin duy nhất hoặc nhóm admin được cấp quyền quản trị.</li>
+<li>Không phụ thuộc vào việc đồng bộ sang gian hàng KOL trong ứng dụng Shopee. Website độc lập là kênh giới thiệu; không giả định có API sửa gian hàng KOL.</li>
+<li>Ban đầu chỉ Shopee Việt Nam; lớp provider hỗ trợ mở rộng Lazada/TikTok Shop về sau, không triển khai các nền tảng đó trong MVP.</li>
+<li>Giảm tối đa thao tác copy-paste từng link: tìm kiếm, chọn nhiều sản phẩm, nhập hàng loạt; khi chưa có API, có đường nhập CSV/link thủ công để phát triển không bị chặn.</li>
+</ul>
+<div class="note"><strong>Các ưu tiên bắt buộc, theo thứ tự:</strong> 0 đồng chi phí hạ tầng và tuân thủ điều khoản → bảo mật và link đúng → MVP hoạt động → hiệu năng/SEO → tự động hóa nâng cao. Nếu có xung đột, dừng và giải thích thay vì âm thầm đổi sang gói trả phí.</div>
+</section>
+
+<section id="cost"><h2>2. Quy định chi phí &amp; lựa chọn nền tảng</h2>
+<div class="callout"><strong>Điểm chặn quan trọng về Vercel:</strong> Người dùng muốn host Vercel, nhưng Vercel Hobby chỉ cho mục đích cá nhân hoặc phi thương mại. Website affiliate kiếm hoa hồng có mục đích thương mại, do đó không mặc định deploy bản kiếm tiền trên Hobby. Giữ code tương thích Vercel; phát triển local, chỉ sử dụng Hobby cho demo thực sự phi thương mại nếu điều khoản áp dụng cho phép. Đề xuất Cloudflare Pages (Free) cho production tĩnh, sau khi xác nhận điều khoản tài khoản và khả năng deploy. Nếu người dùng bắt buộc production Vercel, cần họ quyết định lại yêu cầu chi phí hoặc có quyền sử dụng phù hợp; tuyệt đối không mua Pro tự động.</div>
+<div class="table-scroll"><table><thead><tr><th>Dịch vụ</th><th>Phương án</th><th>Điều kiện / hạn mức tham khảo</th></tr></thead><tbody>
+<tr><td>Frontend hosting</td><td>Vercel-compatible; Cloudflare Pages Free là đề xuất production $0</td><td>Pages Free: khoảng 500 build/tháng; request tới asset tĩnh miễn phí. Dùng subdomain do host cung cấp, chưa mua domain.</td></tr>
+<tr><td>Database, auth</td><td>Supabase Free (PostgreSQL + Auth + REST/RPC)</td><td>500 MB DB/project, 50.000 MAU, 5 GB egress và 5 GB cached egress, 1 GB storage; project không hoạt động có thể bị pause sau khoảng một tuần; tối đa 2 project Free hoạt động.</td></tr>
+<tr><td>Backend tích hợp Shopee</td><td>Supabase Edge Functions Free, gọi khi admin yêu cầu</td><td>500.000 invocation theo quota công bố; giới hạn runtime/CPU/memory; batch nhỏ, không chạy daemon. Không cần VPS hoặc server NestJS riêng.</td></tr>
+<tr><td>Job theo lịch (tùy chọn)</td><td>Cloudflare Workers Free + Cron Trigger, hoặc Supabase Cron nếu khả dụng trong Free</td><td>Workers Free: 100.000 request/ngày, 10 ms CPU mỗi invocation/cron, 50 subrequest/request, 5 cron trigger/account. Dùng Worker làm bộ kích hoạt nhẹ, không làm crawler/AI hoặc xử lý payload lớn.</td></tr>
+<tr><td>Source code</td><td>Git + GitHub Free hoặc repository hiện có</td><td>Không cần runner trả phí; CI tối giản, kiểm tra quota trước khi bật.</td></tr>
+<tr><td>Hình ảnh</td><td>Link ảnh hợp lệ do Shopee API cung cấp, nếu điều khoản cho phép</td><td>Không sao chép hàng loạt ảnh vào Storage, không dùng image optimizer tính phí. Ảnh lỗi có placeholder; lazy-load; chỉ chấp nhận HTTPS và host cho phép.</td></tr>
+<tr><td>Tìm kiếm / phân loại</td><td>Postgres full-text search, pg_trgm nếu khả dụng, rule mapping category</td><td>Không Algolia, Elastic Cloud, vector DB hay LLM API trả phí.</td></tr>
+<tr><td>Analytics</td><td>Số liệu tổng hợp nội bộ và báo cáo Shopee</td><td>Không mua analytics, logging hoặc theo dõi realtime bên thứ ba; không lưu dữ liệu cá nhân không cần thiết.</td></tr>
+</tbody></table></div>
+<p class="muted">Hạn mức là ảnh chụp tham khảo từ tài liệu nhà cung cấp ngày 30/12/2026, không phải cam kết vĩnh viễn. Kiểm tra lại chính sách, quota ở dashboard trước khi deploy thật. API Shopee còn phụ thuộc quyền truy cập được cấp; không cam kết có quyền miễn phí cho mọi tài khoản.</p>
+<h3>Chính sách zero-cost bắt buộc</h3>
+<ul>
+<li>Không kích hoạt pay-as-you-go, trial tự gia hạn, gói dùng có phí, custom domain có phí, add-on, Redis hosted, BullMQ, SaaS bắt buộc hay API AI tính tiền. Không lưu thẻ thanh toán để vượt quota. Không gọi dịch vụ trả phí trong runtime.</li>
+<li>Ghi rõ mọi dịch vụ và quota trong README; cấu hình giới hạn ứng dụng dưới hạn mức thực tế. Cảnh báo khi gần quota (mục tiêu 70%), tạm dừng đồng bộ tự động ở ngưỡng an toàn (mục tiêu 85%) nếu đo được; dashboard nhà cung cấp là nguồn xác nhận. Nếu chưa lấy được số liệu chính xác, dùng hạn mức job cố định và kiểm tra dashboard thủ công.</li>
+<li>Khi quota hết, ưu tiên trang tĩnh/cached snapshot, tắt đồng bộ, hiển thị dữ liệu cập nhật lần cuối; trả lỗi có thể thử lại sau, không tự trả tiền. Không hứa uptime liên tục trên Free, và chấp nhận việc tạm ngừng dịch vụ.</li>
+<li>Không tạo traffic giả để né project pause. Dev dùng môi trường local/mock; production chỉ một Supabase project, khi thật sự cần mới dùng project Free thứ hai.</li>
+</ul></section>
+
+<section id="architecture"><h2>3. Kiến trúc đề xuất</h2>
+<p><strong>Stack mặc định:</strong> Next.js App Router + TypeScript, Tailwind CSS, shadcn/ui (chỉ cài component cần), Supabase JS + SQL migrations, Zod, Vitest; Playwright cho vài luồng smoke test. Dùng phiên bản stable tương thích; khóa dependency bằng lockfile. Không cần Prisma, NestJS, Redis, Docker/VPS hay microservices trong MVP. Supabase Auth là auth duy nhất.</p>
+<p>Ưu tiên <strong>static-first, portable</strong>: Next.js với static export, build ra thư mục <code>out/</code>; deploy Cloudflare Pages hoặc host tĩnh tương thích. Admin là client application sử dụng Supabase Auth, RLS và Edge Functions. Không dựa vào Vercel-only runtime, Next API route/Server Actions/ISR ở chế độ static export. Nếu phát sinh yêu cầu SSR, đánh giá lại adapter Cloudflare và quota trước, không thay đổi âm thầm.</p>
+<div class="steps"><div class="step"><strong>Public storefront</strong>HTML tĩnh, metadata SEO, cache và ảnh ngoài; chỉ tải dữ liệu công khai cần thiết.</div><div class="step"><strong>Supabase</strong>Postgres, Auth, RLS, Edge Functions admin; trạng thái job và dữ liệu tập trung.</div><div class="step"><strong>Shopee API</strong>Chỉ backend giữ secret; trả dữ liệu chuẩn hóa, tạo short link, báo cáo nếu được cấp quyền.</div></div>
+<pre>Customer → Static storefront (Pages / compatible host)
+         → official affiliate link → Shopee checkout
+Admin    → static admin UI → Supabase Auth (JWT)
+                           → protected Edge Functions → Shopee Affiliate API
+                           → PostgreSQL + RLS
+Scheduler (optional) → signed request → bounded sync job
+Public build ← read-only published catalog snapshot ← PostgreSQL
+Live public prices/status (optional) ← public-safe data, bounded/cache</pre>
+<p>Public build lấy tập sản phẩm đã publish, render trang SEO theo slug bằng static generation, xuất sitemap. Thêm/sửa sản phẩm trên admin không đồng nghĩa đã xuất hiện trên bản tĩnh: UI phải hiển thị trạng thái publish/deploy, thời gian snapshot, hướng dẫn build lại. MVP rebuild thủ công sau khi duyệt nhóm sản phẩm; ở phase sau mới thêm deploy hook (secret) theo lịch tối đa 1 lần/ngày hoặc batch theo nhu cầu, không rebuild mỗi sản phẩm. Sản phẩm mới chưa tạo trang tĩnh phải chờ build; không tạo route động giả. Có thể dùng dữ liệu công khai live cho giá/trạng thái khi an toàn và có cache, nhưng vẫn hiển thị mốc dữ liệu snapshot. Khi offline/DB lỗi, trang tĩnh không crash; không công bố giá/khả dụng như realtime nếu chưa xác minh.</p>
+</section>
+
+<section id="features"><h2>4. Chức năng sản phẩm</h2>
+<h3>4.1 Public storefront — MVP</h3>
+<ul>
+<li>Trang chủ: danh mục, sản phẩm nổi bật, bộ sưu tập được quản trị viên chọn, mục sản phẩm mới; không gắn nhãn bán chạy/giảm giá nếu thiếu dữ liệu.</li>
+<li>Danh mục: grid sản phẩm, tìm kiếm, lọc khoảng giá, danh mục, sắp xếp; pagination (mặc định 24, giới hạn 50; có thể phân trang snapshot). Tìm kiếm tiếng Việt không dấu nếu khả thi bằng normalize; MVP dùng chỉ mục/snapshot nhỏ, không tải toàn bộ database mỗi lần search.</li>
+<li>Chi tiết sản phẩm: tên, ảnh được phép sử dụng, mô tả có nguồn, giá tham khảo (kèm ngày cập nhật), thông tin có thực, nút “Xem trên Shopee”. Không hiện review/giá gốc/lượt bán giả. Sản phẩm không còn đủ điều kiện: ẩn hoặc đánh dấu không khả dụng.</li>
+<li>Bộ sưu tập: trang theo chủ đề, URL chia sẻ. Ví dụ “Đồ công nghệ”, “Góc làm việc”, “Đồ gia dụng dưới 300K” (chỉ gắn giá khi dữ liệu phù hợp).</li>
+<li>SEO: title/description, canonical, sitemap, robots, Open Graph; structured data Product/Offer chỉ cho dữ liệu đã xác thực, không tự tạo review/rating. Không index admin, draft hoặc dữ liệu giả.</li>
+<li>Thông báo affiliate minh bạch gần CTA hoặc footer: “Website có thể nhận hoa hồng khi bạn mua qua liên kết. Giá và tình trạng sản phẩm do Shopee/nhà bán cung cấp.” Thêm trang Giới thiệu, Chính sách riêng tư và thông tin liên hệ thực tế khi launch.</li>
+<li>Responsive mobile-first, UI tiếng Việt, format giá VND và timezone Asia/Ho_Chi_Minh ở giao diện, dữ liệu thời gian UTC. Thương hiệu/trang trí riêng; không copy giao diện Shopee hoặc làm người dùng hiểu nhầm đây là Shopee.</li>
+</ul>
+<h3>4.2 Admin Dashboard — MVP</h3>
+<ul>
+<li>Đăng nhập Supabase Auth, đóng public signup, cấp quyền admin bằng thao tác quản trị có tài liệu hướng dẫn; không tự đăng ký làm admin.</li>
+<li>Dashboard: tổng sản phẩm, draft/published/inactive, số lỗi/đang chờ đồng bộ, lần đồng bộ/build cuối; chỉ hiển thị click/hoa hồng khi có dữ liệu hoặc trạng thái chưa kết nối.</li>
+<li>Product manager: tìm/lọc/sắp xếp, CRUD, sửa category, bulk approve/unpublish, archive, phát hiện trùng, trạng thái đồng bộ, preview trước publish.</li>
+<li>Import: tìm kiếm từ API nếu quyền cho phép, phân trang, checkbox chọn nhiều sản phẩm, xem preview, category đề xuất, tạo affiliate link hàng loạt, nhập CSV danh sách link/feed khi không có API.</li>
+<li>Category manager: phân cấp động, slug, sort, trạng thái, icon tùy chọn; cảnh báo khi xóa danh mục đang dùng và yêu cầu chuyển sản phẩm.</li>
+<li>Collection manager: CRUD, chọn sản phẩm, thứ tự và publish.</li>
+<li>Settings: trạng thái kết nối API (không hiện secret), manual sync, giới hạn job, export dữ liệu, lịch sử lỗi đã che thông tin nhạy cảm.</li>
+</ul>
+<h3>4.3 Sau MVP</h3>
+<p>Đồng bộ giá/hoa hồng theo lịch, báo cáo chuyển đổi, phân tích click theo collection/Sub ID hợp lệ, rule phát hiện deal, tự đề xuất phân loại, draft nội dung giới thiệu (template/rule local). Không triển khai AI có phí, sao chép dữ liệu hàng loạt ngoài quyền API, tự động đăng mạng xã hội hoặc thêm sản phẩm vào gian hàng KOL.</p>
+</section>
+
+<section id="categories"><h2>5. Danh mục gốc (seed)</h2>
+<p>Seed 20 danh mục cấp 1. Tên cấp 2 dưới đây là ví dụ khởi đầu; mở rộng qua Admin. Không hardcode toàn bộ taxonomy vào UI; dùng parent_id, slug và provider mapping. Mỗi sản phẩm có một danh mục chính, có thể mở rộng tag/collection. Phân loại không chắc chắn vào hàng chờ duyệt.</p>
+<div class="table-scroll"><table><thead><tr><th>Danh mục cấp 1</th><th>Ví dụ cấp 2</th></tr></thead><tbody>
+<tr><td>Điện thoại &amp; Phụ kiện</td><td>Điện thoại, tablet, cáp, sạc, ốp, pin dự phòng</td></tr>
+<tr><td>Máy tính &amp; Laptop</td><td>Laptop, PC, màn hình, linh kiện, bàn phím, chuột, thiết bị mạng, máy in</td></tr>
+<tr><td>Điện tử &amp; Công nghệ</td><td>Camera, máy ảnh, loa, tai nghe, smartwatch, gaming, smart home</td></tr>
+<tr><td>Điện máy &amp; Gia dụng</td><td>TV, tủ lạnh, máy giặt, điều hòa, quạt, máy lọc, thiết bị nhà bếp</td></tr>
+<tr><td>Nhà cửa &amp; Đời sống</td><td>Nội thất, chăn ga, đèn, đồ trang trí, lưu trữ, đồ vệ sinh</td></tr>
+<tr><td>Thời trang nam</td><td>Áo, quần, áo khoác, đồ lót</td></tr>
+<tr><td>Thời trang nữ</td><td>Áo, quần, váy, đầm, áo khoác, đồ lót</td></tr>
+<tr><td>Giày dép</td><td>Giày nam, nữ, sneaker, sandal, dép</td></tr>
+<tr><td>Túi xách &amp; Phụ kiện thời trang</td><td>Balo, túi, ví, vali, đồng hồ, kính, trang sức</td></tr>
+<tr><td>Sắc đẹp &amp; Chăm sóc cá nhân</td><td>Chăm sóc da, tóc, trang điểm, nước hoa, vệ sinh cá nhân</td></tr>
+<tr><td>Sức khỏe</td><td>Thiết bị chăm sóc sức khỏe, massage, răng miệng</td></tr>
+<tr><td>Mẹ &amp; Bé</td><td>Bỉm, đồ sơ sinh, quần áo trẻ em, xe đẩy</td></tr>
+<tr><td>Thực phẩm &amp; Đồ uống</td><td>Đồ khô, đồ ăn vặt, gia vị, trà, cà phê</td></tr>
+<tr><td>Thể thao &amp; Dã ngoại</td><td>Gym, yoga, cầu lông, pickleball, cắm trại</td></tr>
+<tr><td>Ô tô, Xe máy &amp; Xe đạp</td><td>CarPlay, camera hành trình, phụ kiện, chăm sóc xe</td></tr>
+<tr><td>Sách &amp; Văn phòng phẩm</td><td>Sách, truyện, giấy, bút, đồ học tập</td></tr>
+<tr><td>Đồ chơi &amp; Sở thích</td><td>Mô hình, board game, nhạc cụ, đồ thủ công</td></tr>
+<tr><td>Thú cưng</td><td>Thức ăn, phụ kiện, đồ chơi, vệ sinh</td></tr>
+<tr><td>Dụng cụ &amp; Sửa chữa</td><td>Dụng cụ cầm tay, máy khoan, điện nước, làm vườn</td></tr>
+<tr><td>Quà tặng &amp; Đồ lưu niệm</td><td>Quà sinh nhật, thiệp, đồ cá nhân hóa, sự kiện</td></tr>
+</tbody></table></div>
+<p>Không tự nhập mặt hàng hạn chế/cấm hoặc không phù hợp điều khoản affiliate của Shopee. Flash sale, trending, theo giá, quà lễ là collection/filter, không cần danh mục cố định.</p>
+</section>
+
+<section id="database"><h2>6. Data model (PostgreSQL / Supabase)</h2>
+<p>Thiết kế migration SQL có thể chạy lại qua Supabase CLI, seed deterministic cho demo. Dùng UUID PK nội bộ, external ID kiểu text để không mất độ chính xác JavaScript, giá VND integer/bigint (chuẩn hóa từ API), rate numeric có quy ước rõ là tỷ lệ 0–1, timestamptz. Không dùng float cho tiền. Danh mục slug unique; tránh cycle trong cây danh mục; chống trùng ngay tại DB.</p>
+<div class="table-scroll"><table><thead><tr><th>Bảng</th><th>Cột / trách nhiệm chính</th></tr></thead><tbody>
+<tr><td><code>admin_users</code></td><td>user_id (FK auth.users), role, created_at. Không cho client tự ghi role.</td></tr>
+<tr><td><code>providers</code></td><td>id, code unique, display_name, active; seed shopee_vn. Không lưu secret trong bảng.</td></tr>
+<tr><td><code>categories</code></td><td>id, parent_id, name, slug unique, description, icon, sort_order, is_active, timestamps.</td></tr>
+<tr><td><code>category_mappings</code></td><td>provider_id, external_category_id, category_id, priority; unique(provider_id, external_category_id).</td></tr>
+<tr><td><code>products</code></td><td>id, provider_id, external_shop_id, external_item_id, category_id, slug, title, description, image_url, original_url, price_min, price_max, original_price nullable, commission_rate nullable, currency, availability (unknown/available/unavailable), status (draft/published/archived), last_synced_at, last_verified_at, created_at, updated_at. Unique(provider_id, external_shop_id, external_item_id), slug unique. Không lưu JSON nguồn đầy đủ vô hạn.</td></tr>
+<tr><td><code>affiliate_links</code></td><td>id, product_id, affiliate_url, sub_id nullable, provider_link_id nullable, status, generated_at, verified_at nullable. Một link active mặc định/product; không ghi đè URL khi generate lỗi.</td></tr>
+<tr><td><code>collections</code>, <code>collection_products</code></td><td>Collection: id, name, slug unique, description, status, sort_order. Join: collection_id + product_id PK, sort_order.</td></tr>
+<tr><td><code>published_products</code></td><td>Projection công khai: product_id, slug, name, description, category_slug, image_url, giá đã kiểm tra, currency, affiliate_url hợp lệ, availability, price_updated_at, published_at. Chỉ bản ghi đã duyệt và có link; không sao chép hoa hồng/private provider fields.</td></tr>
+<tr><td><code>published_categories</code>, <code>published_collections</code>, <code>published_collection_products</code></td><td>Projection chỉ chứa taxonomy/collection public; không tiết lộ draft, internal note.</td></tr>
+<tr><td><code>sync_jobs</code></td><td>id, kind, status, cursor, bounded input, attempts, next_run_at, locked_until, created_by, started_at, finished_at, sanitized_error, idempotency_key unique.</td></tr>
+<tr><td><code>sync_job_items</code></td><td>job_id, external identity, status, sanitized_error, attempts; có unique để retry không nhân bản.</td></tr>
+<tr><td><code>app_settings</code></td><td>Key/value cấu hình không nhạy cảm; enabled flags, giới hạn batch/job, publish/build status; admin-only.</td></tr>
+<tr><td><code>daily_click_stats</code> (phase sau)</td><td>day, product_id, collection/sub_id nếu có, count. Aggregate, không lưu IP/device fingerprint; off mặc định.</td></tr>
+<tr><td><code>conversion_reports</code> (phase sau)</td><td>provider, conversion key hoặc aggregate key ổn định theo tài liệu, date, product_id nullable, status, amount, estimated/validated commission. Không lưu thông tin người mua; dữ liệu admin-only. Dedupe/upsert theo định danh thực tế.</td></tr>
+</tbody></table></div>
+<ul>
+<li>RLS cho toàn bộ bảng exposed. Anon chỉ SELECT projection public có điều kiện; không ghi bất kỳ bảng nào. Bảng gốc, mapping, link draft, admin membership, job, setting, report chỉ mở quyền tối thiểu cho admin/backend.</li>
+<li>Publish/unpublish cập nhật projection trong transaction qua RPC/function được ủy quyền. Khi archive/unpublish, xóa projection hoặc loại khỏi public query ngay; bản HTML snapshot cũ chỉ biến mất khi rebuild, nên cảnh báo cần rebuild và CTA có thể kiểm tra trạng thái live khi kích hoạt.</li>
+<li>Index: unique identity, products(status, category_id, updated_at), provider identity, slug, sync_jobs(status, next_run_at), collection membership; thêm search index sau khi benchmark.</li>
+<li>Giới hạn mô tả/ảnh; history job chi tiết tối đa 14–30 ngày theo nhu cầu; giữ daily aggregate thay raw clicks. Có export CSV + backup thủ công bằng công cụ Supabase/Postgres; ghi rõ khôi phục/retention, không coi Free có backup tự động.</li>
+</ul></section>
+
+<section id="integration"><h2>7. Tích hợp Shopee Affiliate API</h2>
+<div class="callout"><strong>Gate trước integration thật:</strong> Người dùng tự đăng nhập <a href="https://affiliate.shopee.vn/open_api">Shopee Affiliate Open API</a> xem quyền và credentials. Không yêu cầu họ gửi API key vào chat; cấu hình bằng secret manager. Claude phải đọc tài liệu chính thức và thử một truy vấn hợp lệ với quyền user cấp trước khi đánh dấu tích hợp thành công.</div>
+<p>Open API Explorer Việt Nam công bố các thao tác như <code>productOfferV2</code>, <code>generateShortLink</code>, <code>generateBatchShortLink</code>, <code>conversionReport</code>, <code>validatedReport</code>, <code>listItemFeeds</code>, <code>getItemFeedData</code>. Không đồng nghĩa mọi thao tác được cấp cho mọi tài khoản. Xác nhận schema, endpoint, auth/signature, giới hạn batch, pagination, rate limit, đơn vị giá/commission, TTL của link, tracking Sub ID và điều khoản dữ liệu trực tiếp từ tài liệu hiện hành.</p>
+<pre>type AffiliateProvider = {
+  searchProducts(input: SearchInput): Promise&lt;Page&lt;NormalizedProduct&gt;&gt;;
+  getProduct(input: ProductIdentity): Promise&lt;NormalizedProduct | null&gt;&gt;;
+  generateLinks(input: LinkInput[]): Promise&lt;LinkResult[]&gt;&gt;;
+  getConversions?(input: ReportInput): Promise&lt;Page&lt;Conversion&gt;&gt;;
+}
+// ShopeeProvider: implementation only for documented + authorized operations.
+// MockProvider: local/test fixtures; cannot generate real earning links.</pre>
+<ul>
+<li>Search/import: admin tìm từ khóa/danh mục/offer, server gọi provider API, normalize, hiển thị preview. Chọn nhiều item → upsert draft theo identity → map category → tạo link batch theo giới hạn thực tế → duyệt publish.</li>
+<li>Không tự xây affiliate URL bằng cách nối affiliate ID tùy ý, không sửa link provider đã sinh theo cách làm mất attribution; giữ nguyên URL trả về, sử dụng đúng cơ chế Sub ID mà tài liệu cho phép.</li>
+<li>Không scrape website, gọi private API, clone cookie/session, vượt CAPTCHA, lấy dữ liệu ngoài phạm vi quyền. Không sniff app Shopee hoặc tự động thao tác gian hàng KOL.</li>
+<li>Thiếu API: chế độ mock/dev hoặc CSV thủ công với cột <code>shop_id,item_id,title,category_slug,original_url,affiliate_url,image_url,price_vnd</code>; preview mapping/validation, bắt buộc affiliate_url do user tự tạo chính thức; không giả tạo hoa hồng/link. Nếu thiếu identity, yêu cầu bổ sung thay vì suy đoán. Không auto-fetch URL nhập vào trong fallback.</li>
+<li>API trả thiếu giá, ảnh hoặc hoa hồng thì lưu null, hiển thị “Xem giá trên Shopee”/placeholder. Không tạo dữ liệu giả cho sản phẩm thật. Tài liệu và schema có thể đổi, pin contract và test lỗi GraphQL (kể cả HTTP 200 có errors).</li>
+</ul></section>
+
+<section id="sync"><h2>8. Đồng bộ phù hợp free tier</h2>
+<p>Phase đầu chạy manual batch từ admin; mỗi lần gọi xử lý 1 phần nhỏ và trả checkpoint. Khởi điểm cấu hình nội bộ (không phải giới hạn chính thức Shopee): 20 item/batch, tối đa 100 item/job, 1 job đang chạy, 3 lần retry; chỉ tăng sau khi đo thực tế. Nếu API yêu cầu batch nhỏ hơn thì dùng giới hạn thấp hơn.</p>
+<ol>
+<li>Admin tạo job có idempotency key; claim bằng RPC atomic/transaction, lease có thời hạn để tránh chạy trùng.</li>
+<li>Đọc trang nhỏ, normalize &amp; validate, upsert theo unique identity. Chỉ thay field có dữ liệu mới đáng tin; không ghi đè title/category đã chỉnh tay nếu policy giữ local override.</li>
+<li>Map category qua external ID trước, keyword rule sau, thiếu mapping đánh dấu review. Không cần LLM.</li>
+<li>Generate link còn thiếu hoặc hết hiệu lực theo API, không tạo lại tất cả mỗi lần. Link lỗi giữ trạng thái draft/needs_review.</li>
+<li>Lưu cursor, progress, lỗi theo item. Retry có exponential backoff + jitter; tôn trọng Retry-After; lỗi 401/403 dừng và báo cấu hình, không tự đổi tài khoản.</li>
+<li>Nếu phase sau bật scheduler, ưu tiên top sản phẩm/dirty item; bắt đầu 1 lần/ngày, budget tối đa 3.000 item refresh/ngày hoặc thấp hơn tùy quota đã đo và quyền API. Worker cron chỉ gọi endpoint đã ký, không chứa secret Shopee.</li>
+</ol>
+<p>Không gọi Shopee khi mỗi khách truy cập. Không chạy background vô hạn, không dùng keep-alive để tránh timeout. Dừng khi gần hạn thời gian, lưu cursor xử lý tiếp. Số liệu last_synced_at, last_verified_at và job status phải rõ ràng. Trên snapshot stale, ghi “Giá tham khảo” và ưu tiên xem giá thực tế tại Shopee; khi biết sản phẩm không khả dụng, tắt CTA live và rebuild snapshot.</p>
+</section>
+
+<section id="security"><h2>9. Bảo mật, quyền truy cập và dữ liệu</h2>
+<ul>
+<li>Secret Shopee, Supabase service role/secret key, scheduler/deploy hook secret chỉ nằm trong môi trường server/Edge Function. Không có tiền tố NEXT_PUBLIC_, không ghi log, không commit .env, không hiển thị trong HTML/build.</li>
+<li>Public key Supabase có thể dùng client nhưng RLS mới là boundary bảo mật. Xác minh JWT ở Edge Function và kiểm tra admin_users; không dựa vào ẩn route/UI. Chú ý quyền của service role bypass RLS; authorize trước khi gọi privileged client.</li>
+<li>Admin dùng Supabase Auth, tắt signup public; hướng dẫn tạo user và grant role an toàn. Kiểm tra anon, user thường và admin bằng integration test. Không xem route guard client là cơ chế bảo mật.</li>
+<li>API validation bằng Zod; giới hạn body, số item, query length, pagination và request timeout. Kiểm tra HTTPS &amp; allowlist host Shopee chính thức xác nhận theo tài liệu cho link đi ra, từ chối javascript: và URL bất thường; không xây open redirect. Ảnh remote dùng allowlist riêng, CSP phù hợp.</li>
+<li>Không tạo server-side URL fetch tùy ý từ user/CSV. Nếu cần resolve URL từ API hợp lệ, xác minh host và redirect, chặn IP nội bộ/metadata; MVP không cần fetch link thủ công.</li>
+<li>Không phản hồi raw errors có headers/credentials; sanitize logs. Scheduler dùng secret riêng hoặc HMAC có timestamp/nonce chống replay; cron endpoint đóng mặc định. Chỉ dùng POST cho tác vụ ghi.</li>
+<li>Affiliate CTA dùng đường dẫn chính thức, <code>rel="sponsored nofollow noopener noreferrer"</code> khi mở tab mới. Không ép redirect, nhồi cookie hoặc tạo click ảo. Nếu theo dõi click, không cản link chính khi tracking thất bại và không thu dữ liệu cá nhân không cần thiết.</li>
+<li>Không tự ý sao chép mô tả/ảnh ngoài dữ liệu được cấp phép; kiểm tra chính sách affiliate, disclosure, privacy, điều kiện sử dụng host trước launch. Giữ thiết kế, tên thương hiệu độc lập với Shopee.</li>
+</ul></section>
+
+<section id="repo"><h2>10. Cấu trúc repository và cấu hình</h2>
+<pre>affiliate-store/
+├── app/                       # Next.js App Router (static export)
+│   ├── page.tsx               # trang chủ
+│   ├── danh-muc/[slug]/page.tsx
+│   ├── san-pham/[slug]/page.tsx
+│   ├── bo-suu-tap/[slug]/page.tsx
+│   ├── tim-kiem/page.tsx
+│   ├── admin/                 # client UI: login, products, import, categories,
+│   │                          # collections, settings, jobs
+│   ├── gioi-thieu/page.tsx
+│   └── chinh-sach-rieng-tu/page.tsx
+├── components/                # shared UI, product card, filters
+├── lib/                       # Supabase clients, validators, formatters, public catalog
+├── supabase/
+│   ├── migrations/            # schema, RLS, RPC, indexes
+│   ├── seed.sql               # danh mục, demo data có flag
+│   └── functions/
+│       ├── _shared/           # provider, auth, errors; private code
+│       ├── affiliate-search/
+│       ├── affiliate-import/
+│       ├── affiliate-generate-links/
+│       └── sync-run/          # optional, protected
+├── workers/scheduler/         # chỉ tạo khi phase automation được duyệt
+├── public/                    # logo/placeholder tự tạo
+├── scripts/                   # catalog build/validation
+├── tests/
+├── docs/                      # architecture, setup, quota, release checklist
+├── .env.example
+├── .gitignore
+├── next.config.*
+├── package.json
+└── README.md</pre>
+<h3>Environment variables</h3>
+<pre># Frontend/build: public values only
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+NEXT_PUBLIC_SITE_URL=
+NEXT_PUBLIC_DEMO_MODE=true
+# Frontend build can use public catalog only; no service-role key required.
+
+# Supabase Edge Function secrets (server-only, not frontend .env)
+SHOPEE_APP_ID=
+SHOPEE_APP_SECRET=
+SHOPEE_API_ENABLED=false
+# Supabase service-role credentials: runtime-managed server secret as supported
+SYNC_ENABLED=false
+SYNC_BATCH_SIZE=20
+SYNC_MAX_ITEMS_PER_JOB=100
+SCHEDULER_SECRET=
+# Optional deployment hook secret: configure only once auto-rebuild enabled.</pre>
+<p>Confirm variable names and authentication pattern against installed Supabase SDK/runtime. Do not distribute real credentials. Add env validation with clear operator-facing messages. Demo banner with clearly labeled fixtures, no real affiliate claims; disable mock mode for production.</p>
+</section>
+
+<section id="deploy"><h2>11. Run local → deploy</h2>
+<ol>
+<li>Clone repo; use Node.js LTS supported by Next.js and package manager lockfile. Install dependencies. Start mock dev locally without cloud account/secret.</li>
+<li>Trong Supabase Free project do người dùng tạo, apply SQL migrations &amp; seed danh mục, bật RLS, cấu hình admin user. Deploy Edge Functions khi có quyền; dùng secret CLI/dashboard thay vì hardcode. Không seed demo vào production.</li>
+<li>Set frontend public env, test static export build và generateStaticParams cho published catalog. Kiểm tra nội dung out/ không có secret, admin page không index, URL product trực tiếp tải được. Fail build rõ ràng nếu production không lấy được dữ liệu publish; nhắc giữ deployment thành công trước đó.</li>
+<li>Deploy production tĩnh trên Cloudflare Pages Free sau khi owner xác nhận: build command theo package script (ví dụ npm run build), output <code>out</code>, env public, dùng <code>*.pages.dev</code>. Chỉ dùng Vercel Hobby cho mục đích đủ điều kiện phi thương mại; không production affiliate ở đó nếu không có xác nhận gói phù hợp.</li>
+<li>Thêm origin được phép vào Supabase Auth redirect; test đăng nhập/log out, quyền admin, import, publish, static rebuild, affiliate CTA, 404, mobile, stale data. Không mở public site cho real affiliate nếu chưa xác minh link, nguồn dữ liệu và điều khoản.</li>
+<li>Optional: triển khai Worker scheduler Free sau khi manual sync stable và đo CPU/quota. Không bật Workers Paid. Nếu không phù hợp, giữ manual job, không phát sinh phí.</li>
+</ol></section>
+
+<section id="roadmap"><h2>12. Roadmap và nhiệm vụ khởi tạo cho Claude</h2>
+<div class="table-scroll"><table><thead><tr><th>Phase</th><th>Nội dung</th><th>Definition of done</th></tr></thead><tbody>
+<tr><td>0 — Initial</td><td>Kiểm tra repo, tài liệu, giả định. Khởi tạo Next static export + UI, routes, migration Supabase, mock provider, env example, docs, lint/typecheck/test.</td><td>Chạy dev và build local không cần credentials, có demo rõ ràng và tài liệu setup.</td></tr>
+<tr><td>1 — MVP Admin</td><td>Auth/RLS, category/product/collection manager, CSV import &amp; preview, dedupe, publish projection, export, manual rebuild state.</td><td>Admin nhập, sửa, phân loại, publish/ẩn sản phẩm; anon không truy cập draft/admin.</td></tr>
+<tr><td>2 — MVP Public</td><td>Home, category, product, collection, search/filter, pagination, affiliate CTA, SEO, mobile, snapshot state.</td><td>Public site hiển thị dữ liệu đã duyệt, link hợp lệ, build output tĩnh.</td></tr>
+<tr><td>3 — Real Shopee API</td><td>Chỉ khi được cấp quyền: verify schema/signature, search, import batch, generate official link, error handling.</td><td>Test thực tế ít sản phẩm có consent; credential không xuất hiện ở client; kiểm chứng link.</td></tr>
+<tr><td>4 — Automation</td><td>Manual sync ổn định, bounded jobs, freshness, quota control; Worker cron/rebuild chỉ nếu cần.</td><td>Retry/checkpoint đúng, tự dừng, không chạy ngoài free tier.</td></tr>
+<tr><td>5 — Reports &amp; launch</td><td>Báo cáo nếu được cấp quyền, aggregate tracking nếu cần, security checks, deploy checklist và monitoring thủ công.</td><td>Launch đúng điều khoản và quota, không phát sinh chi phí.</td></tr>
+</tbody></table></div>
+<div class="note"><strong>Yêu cầu initial ngay:</strong> Claude thực thi Phase 0 trước (không tự mở rộng toàn dự án). Cung cấp file tree, mô tả schema/RLS, hướng dẫn chạy local, các command dev/build/test và checklist bước tiếp theo. Có thể tiếp tục Phase 1–2 sau khi baseline chạy được và báo cáo các blocker; Phase 3+ phải chờ quyền API/đồng ý của owner. Nếu một quyết định chưa rõ mà không ảnh hưởng bảo mật/chi phí, dùng default dễ đảo ngược và ghi lại.</div>
+</section>
+
+<section id="acceptance"><h2>13. Acceptance criteria &amp; kiểm thử</h2>
+<ul>
+<li>Fresh install + dev chạy được ở mock mode, build static export thành công; lint, typecheck, unit tests pass. Không có paid SDK/runtime service bắt buộc.</li>
+<li>Demo hiển thị nhãn demo; mock link không được đại diện cho link nhận tiền thật. Real API mode thiếu credentials trả thông báo có hướng dẫn, không crash hoặc fake response.</li>
+<li>Test CSV lỗi, thiếu identity, import lặp, batch partial failure; một sản phẩm không nhân bản và link cũ không bị mất khi retry.</li>
+<li>Test quyền anon/user thường không đọc reports, raw products, draft links, secrets hoặc sửa dữ liệu; admin được phép đúng action; validate RLS/RPC ở DB chứ không chỉ UI.</li>
+<li>Test publish/ẩn projection và build mới tương ứng; sitemap không có draft/admin; direct URL sản phẩm published hoạt động sau build.</li>
+<li>Test sanitize URL, host allowlist, expired JWT, invalid input, unauthorized scheduler, 429/403/timeout, idempotency; retry có giới hạn.</li>
+<li>UI mobile/desktop, keyboard navigation, loading/empty/error states; VND formatting đúng, ảnh lỗi có fallback, CTA đi đúng affiliate URL, không tạo fake deals hay redirect ẩn.</li>
+<li>Kiểm tra actual usage bằng dashboard (DB/egress/invocations/build count). Khi gần quota, báo và dừng job; không tự nâng gói. Backup/export và hướng dẫn restore được ghi rõ.</li>
+<li>Final handoff: README setup/deploy, env example, migration, sample CSV, test output, known limitations, bảng trạng thái free-tier và checklist trước production. Không tuyên bố đã deploy/đã tích hợp API nếu chưa xác minh.</li>
+</ul></section>
+
+<section id="sources"><h2>14. Tài liệu chính thức cần kiểm tra lại trước launch</h2>
+<ul>
+<li><a href="https://vercel.com/legal/terms">Vercel Terms of Service — Hobby Plan</a>: hạn chế mục đích sử dụng.</li>
+<li><a href="https://vercel.com/docs/plans/hobby">Vercel Hobby Plan</a> và <a href="https://vercel.com/pricing">Pricing</a>.</li>
+<li><a href="https://supabase.com/pricing">Supabase Pricing</a>, <a href="https://supabase.com/docs/guides/functions/pricing">Edge Functions pricing</a>, <a href="https://supabase.com/docs/guides/functions/limits">Edge Function limits</a>.</li>
+<li><a href="https://developers.cloudflare.com/pages/platform/limits/">Cloudflare Pages limits</a>, <a href="https://developers.cloudflare.com/pages/functions/pricing/">Pages Functions pricing</a>, <a href="https://developers.cloudflare.com/workers/platform/pricing/">Workers pricing</a>, <a href="https://developers.cloudflare.com/workers/platform/limits/">Workers limits</a>.</li>
+<li><a href="https://affiliate.shopee.vn/open_api">Shopee Affiliate Open API</a>, <a href="https://open-api.affiliate.shopee.vn/explorer/v2">Open API Explorer V2</a>, <a href="https://help.shopee.vn/portal/10/article/152867">Shopee Affiliate hướng dẫn sử dụng</a>.</li>
+</ul>
+<p class="muted">Điểm chưa xác nhận: quyền Open API thực tế của tài khoản người dùng; quota và schema riêng của tài khoản; chính sách dữ liệu, host, và kênh quảng bá áp dụng khi launch. Claude phải kiểm tra các điểm này; không giả định mọi phần đều tự động được.</p>
+</section>
+<footer>Affiliate Store · Project initialization brief · Quyết định kiến trúc có thể điều chỉnh, ràng buộc zero-cost không được bỏ qua.</footer>
+</main></body></html>
