@@ -11,3 +11,4 @@ Tài liệu dự án. Task đã nghiệm thu PASS được lưu trong `tasks/`.
 | TASK-003 | Trang quản trị sản phẩm | 30/12/2026 | **PASS** | [chi tiết](tasks/task-003-admin-products.md) |
 | TASK-004 | Trang khách đọc từ database | 30/12/2026 | **PASS** | [chi tiết](tasks/task-004-public-from-db.md) |
 | TASK-005 | Cấu hình deploy Cloudflare | 30/12/2026 | **PASS** | [chi tiết](tasks/task-005-cloudflare-config.md) |
+| TASK-006 | Giao diện trẻ trung | 30/12/2026 | **PASS** | [chi tiết](tasks/task-006-playful-ui.md) |

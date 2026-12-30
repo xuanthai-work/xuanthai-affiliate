@@ -7,7 +7,8 @@ Thay cho phạm vi Phase 0–2 của `affiliate-project-init.html`. File cũ gi�
 - Đa ngách: những món chủ site đã dùng và thấy ổn.
 - Khách đến từ nhiều kênh, vào website, rồi bấm link sang Shopee. Khách không cần đăng nhập.
 - Chủ site đăng nhập `/admin` để quản lý sản phẩm (chốt lại 30/12/2026).
-- Trang bio (`xuanthai-tiktok`) sau này viết lại thành trang chủ trong repo này.
+- Trang bio (`xuanthai-tiktok`): tạm hoãn gộp (30/12/2026). Trang chủ là danh sách sản phẩm.
+- Tên site: "Shop này uy tín số mấy VN?". Phong cách trẻ trung, nhiều animation.
 - Tài khoản chưa có quyền Open API: sản phẩm nhập tay hoặc từ file Excel của chủ site.
 - Chi phí hạ tầng 0 đồng.
 
@@ -24,7 +25,7 @@ Admin: đăng nhập, thêm/sửa/ẩn sản phẩm, tải ảnh, nhập Excel. 
 
 Không làm: tự lấy dữ liệu từ Shopee, job đồng bộ, hiển thị giá, Lazada/TikTok Shop.
 
-Thứ tự làm: database và phân quyền → admin → trang khách đọc từ database → deploy → nhập Excel → trang bio và thiết kế giao diện.
+Thứ tự làm: database và phân quyền → admin → trang khách đọc từ database → deploy → thiết kế giao diện → nhập Excel.
 
 ## Kỹ thuật
 
@@ -51,5 +52,4 @@ Vào `/admin`, nhập tên, danh mục, ảnh tự chụp, nhận xét, link Cus
 
 ## Còn thiếu
 
-- Tên site.
 - 5–10 sản phẩm đầu tiên, kèm ảnh, nhận xét và link.

@@ -1,13 +1,44 @@
 ---
 import ProductList from '../components/shop/ProductList';
+import { ListSkeleton } from '../components/shop/Skeleton';
 import { site } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const [before, after = ''] = site.name.split(site.nameReel);
+const words = before.trim().split(' ');
 ---
 
-<BaseLayout>
-  <h1>{site.description}</h1>
-  <ProductList client:only="react" />
+<BaseLayout home>
+  <div class="hero">
+    <h1>
+      {words.map((word, index) => (
+        <>
+          <span class="word" style={`--i: ${index}`}>
+            {word}
+          </span>{' '}
+        </>
+      ))}
+      {after && (
+        <span class="reel">
+          <span class="reel-track">{site.nameReel}</span>
+        </span>
+      )}{' '}
+      <span class="word" style={`--i: ${words.length}`}>
+        {after.replace('?', '').trim()}
+        {after.includes('?') && <span class="question">?</span>}
+      </span>
+    </h1>
+    <p>{site.description}</p>
+  </div>
+  <ProductList client:only="react">
+    <ListSkeleton slot="fallback" />
+  </ProductList>
   <noscript>
+    <style is:inline>
+      .loading {
+        display: none;
+      }
+    </style>
     <p>Bạn cần bật JavaScript để xem sản phẩm.</p>
   </noscript>
 </BaseLayout>

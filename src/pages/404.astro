@@ -3,8 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Không tìm thấy trang">
-  <h1>Không tìm thấy trang</h1>
-  <p>
-    <a href="/">Về trang chủ</a>
-  </p>
+  <div class="prose lost">
+    <p class="lost-code" aria-hidden="true">
+      404
+    </p>
+    <h1>Không tìm thấy trang</h1>
+    <p>Đường dẫn này không có hoặc đã đổi.</p>
+    <p>
+      <a class="button" href="/">
+        Về trang chủ
+      </a>
+    </p>
+  </div>
 </BaseLayout>

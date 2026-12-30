@@ -1,11 +1,19 @@
 ---
 import ProductPage from '../../components/shop/ProductPage';
+import { DetailSkeleton } from '../../components/shop/Skeleton';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Sản phẩm">
-  <ProductPage client:only="react" />
+  <ProductPage client:only="react">
+    <DetailSkeleton slot="fallback" />
+  </ProductPage>
   <noscript>
+    <style is:inline>
+      .loading {
+        display: none;
+      }
+    </style>
     <p>Bạn cần bật JavaScript để xem sản phẩm.</p>
   </noscript>
 </BaseLayout>

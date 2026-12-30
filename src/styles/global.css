@@ -1,126 +1,723 @@
 :root {
-  --ink: #1d2420;
-  --muted: #5b665f;
-  --line: #dde3de;
-  --bg: #fafbf9;
-  --accent: #1f5f4a;
+  color-scheme: light;
+  --cream: #fff5df;
+  --paper: #fff;
+  --ink: #1c1a4f;
+  --muted: #5a5878;
+  --pink: #d81462;
+  --pink-deep: #b80d51;
+  --pink-pale: #ffd9e6;
+  --lime: #c8f03c;
+  --sand: #f3e4c3;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --display: 'Baloo 2', system-ui, sans-serif;
 }
+
 * {
   box-sizing: border-box;
 }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font:
-    16px/1.6 system-ui,
-    -apple-system,
-    'Segoe UI',
-    sans-serif;
-  overflow-wrap: anywhere;
+
+html {
+  scrollbar-color: var(--ink) var(--sand);
 }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  caret-color: var(--pink);
+  font:
+    16px/1.6 'Be Vietnam Pro',
+    system-ui,
+    sans-serif;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+}
+
 .wrap {
-  max-width: 960px;
+  width: 100%;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 16px;
 }
+
+main {
+  flex: 1;
+}
+
 a {
-  color: var(--accent);
+  color: var(--pink-deep);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
 }
+
 img {
+  display: block;
   max-width: 100%;
-  height: auto;
-  border-radius: 8px;
 }
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  text-wrap: balance;
+}
+
 h1 {
-  font-size: clamp(1.4rem, 5vw, 2rem);
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 7vw, 2.75rem);
+  line-height: 1.15;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.375rem;
   line-height: 1.25;
 }
-.brand {
-  font-weight: 700;
-  font-size: 1.2rem;
-  text-decoration: none;
-}
+
 .muted {
   color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
 }
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.chips a[aria-current] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #fff;
+
+.icon {
+  flex: none;
+  width: 1.375em;
+  height: 1.375em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.chips a {
-  padding: 4px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+
+.message {
+  margin: 32px 0;
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+.message:empty {
+  margin: 0;
+}
+
+/* Đầu trang --------------------------------------------------------------- */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1rem, 4.8vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.2;
   text-decoration: none;
 }
-input[type='search'] {
-  width: 100%;
-  margin-top: 16px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font: inherit;
+
+.brand img {
+  flex: none;
+  transition: transform 0.4s var(--ease-out);
 }
-.grid {
+
+.brand:hover img {
+  transform: rotate(-14deg) scale(1.1);
+}
+
+.hero {
+  padding: 24px 0 32px;
+}
+
+.hero h1 {
+  max-width: 7.4em;
+  margin-bottom: 16px;
+  font-size: clamp(3rem, 15vw, 6rem);
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  text-wrap: wrap;
+}
+
+.hero p {
+  max-width: 34ch;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.word,
+.reel,
+.question {
+  display: inline-block;
+}
+
+/* Đuôi chữ dòng trên nằm đè lên ô quay số, không bị ô che. */
+.word {
+  position: relative;
+  z-index: 1;
+}
+
+.question {
+  color: var(--pink);
+  transform-origin: 50% 90%;
+}
+
+/* Ô quay số: chạy qua vài con số rồi dừng ở chữ thật, không dừng ở hạng nào. */
+.reel {
+  /* Chừa chỗ cho dấu của "ấ" và đuôi "y", margin âm để dòng không giãn ra. */
+  margin: -0.16em 0 -0.06em;
+  padding: 0.16em 0.16em 0.06em;
+  background: var(--lime);
+  clip-path: inset(0 round 0.22em);
+}
+
+.reel-track {
+  position: relative;
+  display: block;
+}
+
+.reel-track::before {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  content: '7\A 34\A 9\A 52\A 8\A 26\A 5\A 99';
+  content: '7\A 34\A 9\A 52\A 8\A 26\A 5\A 99' / '';
+  text-align: center;
+  white-space: pre;
+}
+
+/* Danh mục và tìm kiếm ----------------------------------------------------- */
+
+.chips {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  margin: 0 -16px;
+  padding: 4px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chips > * {
+  position: relative;
+  flex: none;
+  min-height: 44px;
+  border-radius: 999px;
+}
+
+.chips > a {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
-  gap: 16px;
+  place-items: center;
+  padding: 0 18px;
+  background: var(--sand);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.chips > a:focus-visible {
+  outline-offset: -3px;
+}
+
+.chips > a[aria-current] {
+  color: var(--cream);
+}
+
+.chips > .bone {
+  width: 104px;
+}
+
+.chip-active {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.chip-name {
+  position: relative;
+}
+
+.search {
+  display: block;
+  width: 100%;
+  height: 52px;
+  margin: 12px 0 20px;
+  padding: 0 20px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  appearance: none;
+}
+
+.search::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* Danh sách ---------------------------------------------------------------- */
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
+
+.card {
+  min-width: 0;
+  padding: 6px 6px 14px;
+  border-radius: 22px;
+  background: var(--paper);
+}
+
 .card a {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  height: 100%;
+  border-radius: 16px;
   color: inherit;
   text-decoration: none;
 }
-.card img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+
+.card a > :not(.card-photo) {
+  padding: 0 8px;
 }
+
+.card-photo {
+  display: block;
+  margin-bottom: 6px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--sand);
+}
+
+.card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.card a:hover img {
+  transform: scale(1.06);
+}
+
 .card-title {
+  display: -webkit-box;
+  overflow: hidden;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* Khung chờ ---------------------------------------------------------------- */
+
+.bone {
+  border-color: transparent;
+  background: var(--sand);
+}
+
+.line {
+  height: 14px;
+  margin: 10px 8px 0;
+  border-radius: 7px;
+}
+
+.line.short {
+  width: 45%;
+}
+
+.line.title {
+  height: 36px;
+  border-radius: 12px;
+}
+
+/* Trang sản phẩm ----------------------------------------------------------- */
+
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.frame {
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--sand);
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.track {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  border-radius: 28px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track .frame {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.dots button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dots button::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  content: '';
+  opacity: 0.45;
+  transition:
+    transform 0.3s var(--ease-out),
+    opacity 0.3s;
+}
+
+.dots button[aria-current]::before {
+  background: var(--pink);
+  opacity: 1;
+  transform: scale(1.5);
+}
+
+.product-info > * + * {
+  margin-top: 20px;
+}
+
+.product-info p {
+  margin: 0;
+}
+
+.product-info h1 {
+  margin: 4px 0 12px;
+}
+
+.product-info .used-since {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
   font-weight: 600;
 }
-.photo {
-  display: block;
-  margin-bottom: 12px;
+
+.points {
+  padding: 18px 20px 20px;
+  border-radius: 24px;
 }
+
+.points.good {
+  background: var(--lime);
+}
+
+.points.bad {
+  background: var(--pink-pale);
+}
+
+.points ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  gap: 10px;
+}
+
+.points li span {
+  min-width: 0;
+}
+
+.points .icon {
+  margin-top: 0.1em;
+}
+
 .body {
+  max-width: 68ch;
   white-space: pre-wrap;
 }
+
+/* Bám cạnh dưới màn hình trong lúc đọc, tới cuối bài thì nằm đúng chỗ của nó. */
 .buy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  display: grid;
   gap: 4px;
+  margin-inline: -16px;
+  padding: 12px 16px;
+  background: var(--cream);
+  text-align: center;
 }
+
+.buy small {
+  color: var(--muted);
+}
+
 .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 24px;
   border: 0;
-  font: inherit;
-  cursor: pointer;
-  padding: 12px 20px;
-  border-radius: 8px;
-  background: var(--accent);
+  border-radius: 999px;
+  background: var(--pink);
   color: #fff;
+  cursor: pointer;
+  font: inherit;
   font-weight: 600;
   text-decoration: none;
+  transition:
+    background-color 0.2s,
+    transform 0.2s var(--ease-out);
 }
+
+.button:hover {
+  background: var(--pink-deep);
+}
+
+.button:active {
+  transform: scale(0.96);
+}
+
+.button .icon {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.button:hover .icon {
+  transform: translateX(5px);
+}
+
+.buy .button {
+  min-height: 58px;
+  font-size: 1.1875rem;
+}
+
+/* Trang chữ ---------------------------------------------------------------- */
+
+.prose {
+  max-width: 65ch;
+  padding: 16px 0 32px;
+}
+
+.lost-code {
+  margin: 0;
+  color: var(--pink);
+  font-family: var(--display);
+  font-size: clamp(6rem, 36vw, 11rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Chân trang --------------------------------------------------------------- */
+
 footer {
-  margin-top: 32px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.875rem;
+  margin-top: 48px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 0.9375rem;
 }
+
+footer .wrap {
+  padding-block: 28px;
+}
+
+footer p {
+  max-width: 60ch;
+  margin: 0 0 8px;
+}
+
 footer nav {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--lime);
+}
+
+footer :focus-visible {
+  outline-color: var(--lime);
+}
+
+@media (min-width: 720px) {
+  .chips {
+    flex-wrap: wrap;
+  }
+
+  .search {
+    max-width: 420px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .product {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .product-photos {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+  }
+}
+
+/* Mọi chuyển động CSS nằm ở đây, trừ transition ở trên được tắt bên dưới. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .track,
+  .chips {
+    scroll-behavior: smooth;
+  }
+
+  .word {
+    animation: rise 0.7s var(--ease-out) calc(var(--i) * 60ms) backwards;
+  }
+
+  .reel {
+    animation: rise 0.7s var(--ease-out) 0.3s backwards;
+  }
+
+  .reel-track {
+    animation: reel 1.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s backwards;
+  }
+
+  .question {
+    animation: ask 0.7s ease-in-out 2.1s;
+  }
+
+  .lost-code {
+    animation: rise 0.7s var(--ease-out) backwards;
+  }
+
+  .bone {
+    animation: breathe 1.4s ease-in-out infinite alternate;
+  }
+
+  .buy .button {
+    animation: nudge 0.7s ease-in-out 1.6s 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
+
+/* 8 con số xếp phía trên chữ thật, mỗi con cao đúng một dòng. */
+@keyframes reel {
+  from {
+    transform: translateY(800%);
+  }
+}
+
+@keyframes ask {
+  25% {
+    transform: rotate(16deg) scale(1.15);
+  }
+  60% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes breathe {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@keyframes nudge {
+  50% {
+    transform: scale(1.035);
+  }
 }
