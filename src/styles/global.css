@@ -191,6 +191,8 @@ h2 {
   margin: -0.16em 0 -0.06em;
   padding: 0.16em 0.16em 0.06em;
   background: var(--lime);
+  /* clip-path chỉ che, overflow: clip mới giữ các con số khỏi kéo dài trang. */
+  overflow: clip;
   clip-path: inset(0 round 0.22em);
 }
 
@@ -584,16 +586,17 @@ footer {
   margin-top: 48px;
   background: var(--ink);
   color: var(--cream);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 
 footer .wrap {
-  padding-block: 28px;
+  padding-block: 14px 6px;
 }
 
 footer p {
   max-width: 60ch;
-  margin: 0 0 8px;
+  margin: 0;
 }
 
 footer nav {
