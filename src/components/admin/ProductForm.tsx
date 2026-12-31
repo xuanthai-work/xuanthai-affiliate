@@ -213,106 +213,114 @@ export default function ProductForm({
   }
 
   return (
-    <main>
-      <h1>{product ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}</h1>
-      {product && (
-        <p>
-          Đang ở trạng thái: <strong>{statusLabels[product.status]}</strong>
-          {product.status === 'published' && '. Bấm "Đăng" để lưu thay đổi và vẫn đăng.'}
-        </p>
-      )}
+    <main className="wide">
+      <div className="form-title">
+        <h1>{product ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}</h1>
+        {product && (
+          <span className={`status status-${product.status}`}>{statusLabels[product.status]}</span>
+        )}
+      </div>
+      {product?.status === 'published' && <p>Bấm "Đăng" để lưu thay đổi và vẫn đăng.</p>}
       <form onSubmit={(event) => event.preventDefault()}>
         <fieldset disabled={busy !== ''}>
-          <label>
-            Tên
-            <input value={values.title} onChange={(event) => changeTitle(event.target.value)} />
-          </label>
-          <label>
-            Slug
-            <input
-              value={values.slug}
-              autoCapitalize="none"
-              spellCheck={false}
-              onChange={(event) => changeSlug(event.target.value)}
-            />
-          </label>
-          <div className="field">
-            <label htmlFor="category">Danh mục</label>
-            <Select
-              value={values.category}
-              disabled={busy !== ''}
-              onValueChange={(value) => {
-                // <select> ẩn của Radix có thể bắn '' khi đồng bộ trong form.
-                if (value) set('category', value as CategorySlug);
-              }}
-            >
-              <SelectTrigger
-                id="category"
-                className="w-full rounded-[8px] bg-white px-3 text-base font-normal data-[size=default]:h-11"
-              >
-                <SelectValue placeholder="Chọn danh mục" />
-              </SelectTrigger>
-              <SelectContent position="popper">
-                <SelectGroup>
-                  {categorySlugs.map((slug) => (
-                    <SelectItem key={slug} className="min-h-11 text-base" value={slug}>
-                      {categories[slug]}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-          </div>
-
-          <label>
-            Ảnh (chọn được nhiều ảnh)
-            <input type="file" accept="image/*" multiple onChange={addImages} />
-          </label>
-          {images.length > 0 && (
-            <ul className="images">
-              {images.map((image, index) => (
-                <li key={image.path}>
-                  <img src={image.url} alt={`Ảnh ${index + 1}`} />
-                  {index === 0 ? (
-                    <span className="first">Ảnh đầu</span>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setImages([image, ...images.filter((item) => item !== image)])}
-                    >
-                      Đưa lên đầu
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setImages(images.filter((item) => item !== image))}
+          <div className="form-grid">
+            <div className="card card-name">
+              <label>
+                Tên
+                <input value={values.title} onChange={(event) => changeTitle(event.target.value)} />
+              </label>
+              <label>
+                Slug
+                <input
+                  value={values.slug}
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  onChange={(event) => changeSlug(event.target.value)}
+                />
+              </label>
+            </div>
+            <div className="card card-side">
+              <div className="field">
+                <label htmlFor="category">Danh mục</label>
+                <Select
+                  value={values.category}
+                  disabled={busy !== ''}
+                  onValueChange={(value) => {
+                    // <select> ẩn của Radix có thể bắn '' khi đồng bộ trong form.
+                    if (value) set('category', value as CategorySlug);
+                  }}
+                >
+                  <SelectTrigger
+                    id="category"
+                    className="w-full rounded-[8px] bg-white px-3 text-base font-normal data-[size=default]:h-11"
                   >
-                    Xoá ảnh
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
+                    <SelectValue placeholder="Chọn danh mục" />
+                  </SelectTrigger>
+                  <SelectContent position="popper">
+                    <SelectGroup>
+                      {categorySlugs.map((slug) => (
+                        <SelectItem key={slug} className="min-h-11 text-base" value={slug}>
+                          {categories[slug]}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </div>
 
-          <label>
-            Link affiliate
-            <input
-              type="url"
-              inputMode="url"
-              placeholder="https://s.shopee.vn/..."
-              value={values.affiliate_url}
-              onChange={(event) => set('affiliate_url', event.target.value)}
-            />
-          </label>
-          <label>
-            Mô tả
-            <textarea
-              rows={8}
-              value={values.body}
-              onChange={(event) => set('body', event.target.value)}
-            />
-          </label>
-
+              <label>
+                Ảnh (chọn được nhiều ảnh)
+                <input type="file" accept="image/*" multiple onChange={addImages} />
+              </label>
+              {images.length > 0 && (
+                <ul className="images">
+                  {images.map((image, index) => (
+                    <li key={image.path}>
+                      <img src={image.url} alt={`Ảnh ${index + 1}`} />
+                      {index === 0 ? (
+                        <span className="first">Ảnh đầu</span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setImages([image, ...images.filter((item) => item !== image)])
+                          }
+                        >
+                          Đưa lên đầu
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setImages(images.filter((item) => item !== image))}
+                      >
+                        Xoá ảnh
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div className="card card-body">
+              <label>
+                Link affiliate
+                <input
+                  type="url"
+                  inputMode="url"
+                  placeholder="https://s.shopee.vn/..."
+                  value={values.affiliate_url}
+                  onChange={(event) => set('affiliate_url', event.target.value)}
+                />
+              </label>
+              <label>
+                Mô tả
+                <textarea
+                  rows={8}
+                  value={values.body}
+                  onChange={(event) => set('body', event.target.value)}
+                />
+              </label>
+            </div>
+          </div>
           <div className="form-footer">
             {errors.length > 0 && (
               <ul className="error" role="alert">

@@ -401,7 +401,7 @@
 
   .images {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
     gap: 12px;
     margin-bottom: 16px;
   }
@@ -424,6 +424,32 @@
     min-height: 44px;
     place-items: center;
     color: var(--ink-muted);
+  }
+
+  .form-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    margin-bottom: 16px;
+  }
+
+  .form-title h1 {
+    margin: 0;
+  }
+
+  .form-grid {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .card {
+    min-width: 0;
+    padding: 16px 16px 0; /* label đã có margin-bottom 16px */
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
   }
 
   .form-footer {
@@ -455,6 +481,37 @@
   .actions button {
     flex: 1 1 96px; /* ở 360px, 5 nút vừa 2 hàng */
     padding-inline: 8px;
+  }
+
+  @media (min-width: 900px) {
+    .form-grid {
+      grid-template-columns: minmax(0, 1fr) 340px;
+      grid-template-rows: auto 1fr; /* cột phải cao hơn thì khoảng dư dồn xuống dưới, không hở giữa hai khối trái */
+      align-items: start;
+    }
+
+    .card-name {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .card-side {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+
+    .card-body {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .actions {
+      justify-content: flex-end;
+    }
+
+    .actions button {
+      flex: 0 0 130px;
+    }
   }
 
   /* Thanh điều hướng: thu gọn chỉ đổi bề ngang nên trang không xê dịch. */
