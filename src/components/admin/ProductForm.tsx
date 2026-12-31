@@ -12,6 +12,14 @@ import {
   type Product,
   type Status,
 } from '../../lib/product-form';
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../ui/select';
 import { bucket, imageUrl } from './storage';
 
 interface Props {
@@ -210,20 +218,33 @@ export default function ProductForm({ db, product, onSaved, onDeleted, onCancel 
               onChange={(event) => changeSlug(event.target.value)}
             />
           </label>
-          <label>
-            Danh mục
-            <select
+          <div className="field">
+            <label htmlFor="category">Danh mục</label>
+            <Select
               value={values.category}
-              onChange={(event) => set('category', event.target.value as CategorySlug | '')}
+              disabled={busy !== ''}
+              onValueChange={(value) => {
+                // <select> ẩn của Radix có thể bắn '' khi đồng bộ trong form.
+                if (value) set('category', value as CategorySlug);
+              }}
             >
-              <option value="">Chọn danh mục</option>
-              {categorySlugs.map((slug) => (
-                <option key={slug} value={slug}>
-                  {categories[slug]}
-                </option>
-              ))}
-            </select>
-          </label>
+              <SelectTrigger
+                id="category"
+                className="w-full rounded-[8px] bg-white px-3 text-base font-normal data-[size=default]:h-11"
+              >
+                <SelectValue placeholder="Chọn danh mục" />
+              </SelectTrigger>
+              <SelectContent position="popper">
+                <SelectGroup>
+                  {categorySlugs.map((slug) => (
+                    <SelectItem key={slug} className="min-h-11 text-base" value={slug}>
+                      {categories[slug]}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </div>
 
           <label>
             Ảnh (chọn được nhiều ảnh)

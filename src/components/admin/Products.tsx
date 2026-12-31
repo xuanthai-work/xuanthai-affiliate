@@ -3,6 +3,14 @@ import { useEffect, useState } from 'react';
 import { categories } from '../../data/categories';
 import { statusLabels, type Product, type Status } from '../../lib/product-form';
 import { matches } from '../../lib/search';
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../ui/select';
 import ProductForm from './ProductForm';
 import { imageUrl } from './storage';
 
@@ -91,17 +99,32 @@ export default function Products({ db, onSignOut }: Props) {
           Tìm theo tên
           <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
         </label>
-        <label>
-          Trạng thái
-          <select value={status} onChange={(event) => setStatus(event.target.value as Status | '')}>
-            <option value="">Tất cả</option>
-            {Object.entries(statusLabels).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="field">
+          <label htmlFor="status-filter">Trạng thái</label>
+          <Select
+            value={status || 'all'}
+            onValueChange={(value) => setStatus(value === 'all' ? '' : (value as Status))}
+          >
+            <SelectTrigger
+              id="status-filter"
+              className="w-full rounded-[8px] bg-white px-3 text-base font-normal data-[size=default]:h-11"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent position="popper">
+              <SelectGroup>
+                <SelectItem className="min-h-11 text-base" value="all">
+                  Tất cả
+                </SelectItem>
+                {Object.entries(statusLabels).map(([value, label]) => (
+                  <SelectItem key={value} className="min-h-11 text-base" value={value}>
+                    {label}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        </div>
       </div>
       {error && (
         <p className="error" role="alert">

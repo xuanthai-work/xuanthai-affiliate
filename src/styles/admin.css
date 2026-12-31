@@ -1,281 +1,351 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css' layer(utilities) source('../components');
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
 :root {
   color-scheme: light;
   --ink: #1d2420;
-  --muted: #5b665f;
+  --ink-muted: #5b665f;
   --line: #c3ccc5;
   --bg: #fafbf9;
-  --accent: #1f5f4a;
+  --brand: #1f5f4a;
   --error: #a32020;
+  --radius: 0.625rem;
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --popover: #fff;
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: #fff;
+  --muted: #edf0ed;
+  --muted-foreground: var(--ink-muted);
+  --accent: #dcefe5;
+  --accent-foreground: var(--ink);
+  --destructive: var(--error);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--brand);
 }
 
-* {
-  box-sizing: border-box;
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* Để dòng đang gõ, ô đang focus không chui dưới thanh nút ghim. */
-html {
-  scroll-padding-bottom: 130px;
-}
-
-/* Đang hiện lỗi thì thanh cao thêm tối đa 30vh. */
-html:has(.form-footer ul.error) {
-  scroll-padding-bottom: calc(140px + 30vh);
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font:
-    16px/1.5 system-ui,
-    -apple-system,
-    'Segoe UI',
-    sans-serif;
-  overflow-wrap: anywhere;
-}
-
-main {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 16px;
-}
-
-.login {
-  max-width: 400px;
-}
-
-h1 {
-  margin: 0 0 16px;
-  font-size: 1.5rem;
-  line-height: 1.25;
-}
-
-.bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.bar h1 {
-  margin: 0;
-}
-
-fieldset {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-label {
-  display: block;
-  margin-bottom: 16px;
-  font-weight: 600;
-}
-
-/* Chữ 16px trở lên để iPhone không tự phóng to khi chạm vào ô nhập. */
-input,
-select,
-textarea,
-button {
-  min-height: 44px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
-  color: inherit;
-  font: inherit;
-}
-
-input,
-select,
-textarea {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  margin-top: 4px;
-  padding: 9px 12px;
-  font-weight: 400;
-}
-
-textarea {
-  resize: vertical;
-}
-
-/* Tự cao theo nội dung; trình duyệt cũ giữ ô 8 dòng kéo tay được. */
-@supports (field-sizing: content) {
-  textarea {
-    field-sizing: content;
-    min-height: calc(4lh + 20px); /* rows không còn quyết định chiều cao */
-    resize: none; /* kéo tay sẽ đặt chiều cao cứng, mất tự giãn */
+/* Trong layer base để utility của shadcn đè được. */
+@layer base {
+  * {
+    box-sizing: border-box;
   }
-}
 
-button {
-  padding: 8px 16px;
-  font-weight: 600;
-  cursor: pointer;
-}
+  /* Để dòng đang gõ, ô đang focus không chui dưới thanh nút ghim. */
+  html {
+    scroll-padding-bottom: 130px;
+  }
 
-button:disabled,
-fieldset:disabled button {
-  opacity: 0.55;
-  cursor: default;
-}
+  /* Đang hiện lỗi thì thanh cao thêm tối đa 30vh. */
+  html:has(.form-footer ul.error) {
+    scroll-padding-bottom: calc(140px + 30vh);
+  }
 
-.primary {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #fff;
-}
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font:
+      16px/1.5 system-ui,
+      -apple-system,
+      'Segoe UI',
+      sans-serif;
+    overflow-wrap: anywhere;
+  }
 
-.danger {
-  border-color: var(--error);
-  color: var(--error);
-}
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px;
+  }
 
-:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-}
+  .login {
+    max-width: 400px;
+  }
 
-.error {
-  color: var(--error);
-  font-weight: 600;
-}
+  h1 {
+    margin: 0 0 16px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
 
-ul.error {
-  padding-left: 20px;
-}
+  p {
+    margin: 16px 0;
+  }
 
-.notice {
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: #dcefe5;
-}
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
 
-.filters {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-  gap: 0 12px;
-  margin-top: 16px;
-}
+  .bar h1 {
+    margin: 0;
+  }
 
-.products,
-.images {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
 
-.products li {
-  margin-bottom: 8px;
-}
+  label {
+    display: block;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
 
-.products button {
-  display: flex;
-  gap: 12px;
-  width: 100%;
-  padding: 8px;
-  font-weight: 400;
-  text-align: left;
-}
+  .field {
+    margin-bottom: 16px;
+  }
 
-.products img,
-.no-image {
-  flex: none;
-  width: 80px;
-  height: 80px;
-  border-radius: 6px;
-  object-fit: cover;
-}
+  .field label {
+    margin-bottom: 4px;
+  }
 
-.no-image {
-  display: grid;
-  place-items: center;
-  background: #edf0ed;
-  color: var(--muted);
-  font-size: 0.8rem;
-  text-align: center;
-}
+  /* Chữ 16px trở lên để iPhone không tự phóng to khi chạm vào ô nhập. */
+  input,
+  textarea,
+  button {
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+  }
 
-.product-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-}
+  input,
+  textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin-top: 4px;
+    padding: 9px 12px;
+    font-weight: 400;
+  }
 
-.status {
-  padding: 0 8px;
-  border-radius: 4px;
-  background: #e4e8e5;
-  font-size: 0.85rem;
-}
+  textarea {
+    resize: vertical;
+  }
 
-.status.published {
-  background: #cfe9db;
-}
+  /* Tự cao theo nội dung; trình duyệt cũ giữ ô 8 dòng kéo tay được. */
+  @supports (field-sizing: content) {
+    textarea {
+      field-sizing: content;
+      min-height: calc(4lh + 20px); /* rows không còn quyết định chiều cao */
+      resize: none; /* kéo tay sẽ đặt chiều cao cứng, mất tự giãn */
+    }
+  }
 
-.status.draft {
-  background: #fff1cc;
-}
+  button {
+    padding: 8px 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
 
-.images {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 12px;
-  margin-bottom: 16px;
-}
+  /* Nút "Chọn tệp" */
+  ::file-selector-button {
+    margin-right: 8px;
+    padding: 2px 8px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #f0f0f0;
+  }
 
-.images li {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
+  button:disabled,
+  fieldset:disabled button {
+    opacity: 0.55;
+    cursor: default;
+  }
 
-.images img {
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: 8px;
-  object-fit: cover;
-}
+  .primary {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #fff;
+  }
 
-.first {
-  display: grid;
-  min-height: 44px;
-  place-items: center;
-  color: var(--muted);
-}
+  .danger {
+    border-color: var(--error);
+    color: var(--error);
+  }
 
-.form-footer {
-  position: sticky;
-  bottom: 0;
-  z-index: 1;
-  margin: 0 -16px; /* phủ hết lề của main */
-  padding: 12px 16px;
-  border-top: 1px solid var(--line);
-  background: var(--bg);
-}
+  :focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+  }
 
-.form-footer p {
-  margin: 0;
-}
+  .error {
+    color: var(--error);
+    font-weight: 600;
+  }
 
-.form-footer ul.error {
-  max-height: 30vh;
-  margin: 0 0 8px;
-  overflow-y: auto;
-}
+  ul.error {
+    margin: 16px 0;
+    padding-left: 20px;
+    list-style: disc;
+  }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
+  .notice {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #dcefe5;
+  }
 
-.actions button {
-  flex: 1 1 96px; /* ở 360px, 5 nút vừa 2 hàng */
-  padding-inline: 8px;
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 0 12px;
+    margin-top: 16px;
+  }
+
+  .products,
+  .images {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .products li {
+    margin-bottom: 8px;
+  }
+
+  .products button {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    padding: 8px;
+    font-weight: 400;
+    text-align: left;
+  }
+
+  .products img,
+  .no-image {
+    flex: none;
+    width: 80px;
+    height: 80px;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  .no-image {
+    display: grid;
+    place-items: center;
+    background: #edf0ed;
+    color: var(--ink-muted);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .product-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .status {
+    padding: 0 8px;
+    border-radius: 4px;
+    background: #e4e8e5;
+    font-size: 0.85rem;
+  }
+
+  .status.published {
+    background: #cfe9db;
+  }
+
+  .status.draft {
+    background: #fff1cc;
+  }
+
+  .images {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .images li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .images img {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .first {
+    display: grid;
+    min-height: 44px;
+    place-items: center;
+    color: var(--ink-muted);
+  }
+
+  .form-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin: 0 -16px; /* phủ hết lề của main */
+    padding: 12px 16px;
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .form-footer p {
+    margin: 0;
+  }
+
+  .form-footer ul.error {
+    max-height: 30vh;
+    margin: 0 0 8px;
+    overflow-y: auto;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .actions button {
+    flex: 1 1 96px; /* ở 360px, 5 nút vừa 2 hàng */
+    padding-inline: 8px;
+  }
 }
