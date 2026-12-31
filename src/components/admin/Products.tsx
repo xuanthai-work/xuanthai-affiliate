@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { categories, type CategorySlug } from '../../data/categories';
 import { statusLabels, type Product, type Status } from '../../lib/product-form';
 import { matches } from '../../lib/search';
+import FadeImage from '../FadeImage';
 import {
   Select,
   SelectContent,
@@ -14,6 +15,7 @@ import {
 } from '../ui/select';
 import AdminNav from './AdminNav';
 import ProductForm, { type FormState } from './ProductForm';
+import { RowsSkeleton } from './Skeleton';
 import { imageUrl } from './storage';
 
 interface Props {
@@ -193,7 +195,13 @@ export default function Products({ db, onSignOut }: Props) {
             >
               <span>{label}</span>
               <strong>
-                {products ? products.filter((item) => !value || item.status === value).length : '–'}
+                {products ? (
+                  products.filter((item) => !value || item.status === value).length
+                ) : error ? (
+                  '–'
+                ) : (
+                  <span className="bone count-bone" />
+                )}
               </strong>
             </button>
           ))}
@@ -226,7 +234,7 @@ export default function Products({ db, onSignOut }: Props) {
             </button>
           </p>
         )}
-        {!products && !error && <p>Đang tải…</p>}
+        {!products && !error && <RowsSkeleton />}
         {shown?.length === 0 && (
           <p>{products?.length ? 'Không tìm thấy sản phẩm' : 'Chưa có sản phẩm nào.'}</p>
         )}
@@ -244,7 +252,7 @@ export default function Products({ db, onSignOut }: Props) {
                 <li key={item.id}>
                   <button type="button" onClick={() => open(item)}>
                     {item.images[0] ? (
-                      <img src={imageUrl(db, item.images[0])} alt="" loading="lazy" />
+                      <FadeImage src={imageUrl(db, item.images[0])} alt="" loading="lazy" />
                     ) : (
                       <span className="no-image">Chưa có ảnh</span>
                     )}

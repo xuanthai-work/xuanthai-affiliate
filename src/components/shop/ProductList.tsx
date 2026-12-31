@@ -12,6 +12,7 @@ import {
   type ListedProduct,
 } from '../../lib/public-products';
 import { imageUrl } from '../admin/storage';
+import FadeImage from '../FadeImage';
 import { LoadError, MissingEnv } from './Messages';
 import { easeOut, Motion } from './Motion';
 import ProductModal from './ProductModal';
@@ -184,7 +185,12 @@ function CardLink({ db, product, onOpen }: CardLinkProps) {
   return (
     <a href={`/san-pham/?m=${slug}`} onClick={open}>
       <span className="card-photo">
-        <img src={imageUrl(db, path)} alt="" loading="lazy" onError={() => setHasThumb(false)} />
+        <FadeImage
+          src={imageUrl(db, path)}
+          alt=""
+          loading="lazy"
+          onError={() => setHasThumb(false)}
+        />
       </span>
       <span className="card-title">{title}</span>
       <span className="muted">{categories[category]}</span>

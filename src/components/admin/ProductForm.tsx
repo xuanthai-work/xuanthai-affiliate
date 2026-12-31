@@ -12,6 +12,7 @@ import {
   type Product,
   type Status,
 } from '../../lib/product-form';
+import FadeImage from '../FadeImage';
 import {
   Select,
   SelectContent,
@@ -276,7 +277,7 @@ export default function ProductForm({
                 <ul className="images">
                   {images.map((image, index) => (
                     <li key={image.path}>
-                      <img src={image.url} alt={`Ảnh ${index + 1}`} />
+                      <FadeImage src={image.url} alt={`Ảnh ${index + 1}`} />
                       {index === 0 ? (
                         <span className="first">Ảnh đầu</span>
                       ) : (

@@ -12,6 +12,8 @@ interface Props {
 /** Đổi món phải đổi `key`: khung chỉ mở một lần khi được gắn vào trang. */
 export default function ProductModal({ db, slug, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
+  // Nhấn và thả đều ở nền mới tính là bấm nền, để bôi đen chữ lỡ tay ra ngoài không đóng khung.
+  const pressedBackdrop = useRef(false);
 
   useLayoutEffect(() => {
     const dialog = ref.current!;
@@ -32,9 +34,18 @@ export default function ProductModal({ db, slug, onClose }: Props) {
       ref={ref}
       className="modal"
       aria-label="Chi tiết sản phẩm"
+      // Nền mờ thuộc về dialog, còn nội dung nằm trong modal-body.
+      onPointerDown={(event) => {
+        pressedBackdrop.current = event.target === event.currentTarget;
+      }}
+      onPointerUp={(event) => {
+        // Nhấn ở nền rồi thả trong khung thì click vẫn báo target là dialog.
+        if (event.target !== event.currentTarget) pressedBackdrop.current = false;
+      }}
       onClick={(event) => {
-        // Nền mờ thuộc về dialog, còn nội dung nằm trong modal-body.
-        if (event.target === event.currentTarget) event.currentTarget.close();
+        if (pressedBackdrop.current && event.target === event.currentTarget) {
+          event.currentTarget.close();
+        }
       }}
     >
       <div className="modal-body">

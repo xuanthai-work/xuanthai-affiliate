@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import FadeImage from '../FadeImage';
 
 interface Props {
   title: string;
@@ -13,7 +14,7 @@ export default function Gallery({ title, urls }: Props) {
   if (urls.length === 1) {
     return (
       <div className="frame">
-        <img src={urls[0]} alt={title} />
+        <FadeImage src={urls[0]} alt={title} />
       </div>
     );
   }
@@ -32,7 +33,7 @@ export default function Gallery({ title, urls }: Props) {
       >
         {urls.map((url, index) => (
           <div className="frame" key={url}>
-            <img
+            <FadeImage
               src={url}
               alt={`${title}, ảnh ${index + 1}`}
               loading={index === 0 ? 'eager' : 'lazy'}

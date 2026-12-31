@@ -700,4 +700,106 @@
         filter 0.2s 0.1s;
     }
   }
+
+  /* Khung chờ: Skeleton.tsx và FadeImage.tsx */
+  .bone {
+    display: block;
+    border-radius: 8px;
+    background-color: #e9ece9;
+  }
+
+  /* Ảnh đang tải, giấu cả chữ alt. */
+  .fade[data-loading] {
+    background-color: #e9ece9;
+    color: transparent;
+  }
+
+  .pill-bone {
+    width: 150px;
+    height: 44px;
+    margin: 8px auto 0;
+    border-radius: 999px;
+  }
+
+  .title-bone {
+    width: 180px;
+    height: 36px;
+    margin-bottom: 16px;
+  }
+
+  .counter-bone {
+    height: 70px;
+    border-radius: 12px;
+  }
+
+  .count-bone {
+    width: 32px;
+    height: 24px;
+    margin-top: 4px;
+  }
+
+  /* PageSkeleton không có hàng lọc ở giữa nên phải tự cách ra. */
+  .counters + .loading {
+    margin-top: 16px;
+  }
+
+  .row-bone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+  }
+
+  .row-bone .photo {
+    flex: none;
+    width: 80px;
+    height: 80px;
+    border-radius: 6px;
+  }
+
+  .row-bone .text {
+    flex: 1;
+    max-width: 60%;
+    height: 14px;
+  }
+
+  @media (min-width: 640px) {
+    .row-bone .photo {
+      width: 64px;
+      height: 64px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bone,
+    .fade[data-loading] {
+      background-image: linear-gradient(
+        100deg,
+        transparent 30%,
+        rgb(255 255 255 / 65%) 50%,
+        transparent 70%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 1.4s linear infinite;
+    }
+
+    .fade:not([data-loading]) {
+      animation: fade-in 0.4s ease;
+    }
+  }
+
+  @keyframes shimmer {
+    from {
+      background-position: 150% 0;
+    }
+    to {
+      background-position: -50% 0;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
 }

@@ -1,5 +1,6 @@
 ---
 import Admin from '../components/admin/Admin';
+import { PageSkeleton } from '../components/admin/Skeleton';
 import CatCursor from '../components/CatCursor.astro';
 import '../styles/admin.css';
 ---
@@ -14,7 +15,17 @@ import '../styles/admin.css';
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <Admin client:only="react" />
+    <Admin client:only="react">
+      <PageSkeleton slot="fallback" />
+    </Admin>
+    <noscript>
+      <style is:inline>
+        .loading {
+          display: none;
+        }
+      </style>
+      <p>Bạn cần bật JavaScript để vào trang quản trị.</p>
+    </noscript>
     <CatCursor />
   </body>
 </html>

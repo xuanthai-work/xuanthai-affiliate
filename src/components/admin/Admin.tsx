@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { missingEnv, supabase } from '../../lib/supabase';
 import Login from './Login';
 import Products from './Products';
+import { PageSkeleton } from './Skeleton';
 
 export default function Admin() {
   if (!supabase) {
@@ -46,7 +47,7 @@ function Gate({ db }: { db: SupabaseClient }) {
     setView('login');
   }
 
-  if (view === 'loading') return <main>Đang tải…</main>;
+  if (view === 'loading') return <PageSkeleton />;
   if (view === 'login') return <Login db={db} error={error} onSignedIn={enter} />;
   return <Products db={db} onSignOut={signOut} />;
 }
