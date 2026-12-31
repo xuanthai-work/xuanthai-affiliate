@@ -18,3 +18,4 @@ Tài liệu dự án. Task đã nghiệm thu PASS được lưu trong `tasks/`.
 | TASK-010 | Xoá sản phẩm | 30/12/2026 | **PASS** | [chi tiết](tasks/task-010-delete-product.md) |
 | TASK-011 | Ghim nút, ô mô tả tự giãn | 31/12/2026 | **PASS** | [chi tiết](tasks/task-011-sticky-actions-autogrow.md) |
 | TASK-012 | Ô select dùng shadcn/ui | 31/12/2026 | **PASS** | [chi tiết](tasks/task-012-shadcn-select.md) |
+| TASK-013 | Viên thuốc điều hướng, danh sách quản trị | 31/12/2026 | **PASS** | [chi tiết](tasks/task-013-admin-pill-nav.md) |

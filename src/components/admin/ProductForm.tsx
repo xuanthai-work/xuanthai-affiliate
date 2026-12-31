@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { categories, categorySlugs, type CategorySlug } from '../../data/categories';
 import { thumbPath, toJpegs } from '../../lib/image';
 import {
@@ -22,6 +22,9 @@ import {
 } from '../ui/select';
 import { bucket, imageUrl } from './storage';
 
+/** `dirty` là có thay đổi chưa lưu, `busy` là đang lưu, xoá hoặc xử lý ảnh. */
+export type FormState = 'clean' | 'dirty' | 'busy';
+
 interface Props {
   db: SupabaseClient;
   /** `null` là thêm mới. */
@@ -29,6 +32,7 @@ interface Props {
   onSaved: (product: Product, message: string) => void;
   onDeleted: (id: string, message: string) => void;
   onCancel: () => void;
+  onStateChange: (state: FormState) => void;
 }
 
 interface FormImage {
@@ -55,7 +59,14 @@ function describeError(error: { code?: string; message: string }): string {
   return `Không lưu được: ${error.message}`;
 }
 
-export default function ProductForm({ db, product, onSaved, onDeleted, onCancel }: Props) {
+export default function ProductForm({
+  db,
+  product,
+  onSaved,
+  onDeleted,
+  onCancel,
+  onStateChange,
+}: Props) {
   const [values, setValues] = useState<FormValues>(() => toFormValues(product));
   const [autoSlug, setAutoSlug] = useState(product === null);
   const [images, setImages] = useState<FormImage[]>(
@@ -65,6 +76,13 @@ export default function ProductForm({ db, product, onSaved, onDeleted, onCancel 
   const [busy, setBusy] = useState('');
   // Mọi file ảnh của form này đang nằm trong bucket, để dọn những file không dùng nữa.
   const stored = useRef(new Set(withThumbs(product?.images ?? [])));
+
+  const initial = toFormValues(product);
+  const dirty =
+    (Object.keys(initial) as (keyof FormValues)[]).some((name) => values[name] !== initial[name]) ||
+    images.map((image) => image.path).join() !== (product?.images ?? []).join();
+  const state = busy ? 'busy' : dirty ? 'dirty' : 'clean';
+  useEffect(() => onStateChange(state), [state, onStateChange]);
 
   function set<K extends keyof FormValues>(name: K, value: FormValues[K]) {
     setValues((current) => ({ ...current, [name]: value }));

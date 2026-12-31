@@ -59,8 +59,9 @@
     box-sizing: border-box;
   }
 
-  /* Để dòng đang gõ, ô đang focus không chui dưới thanh nút ghim. */
+  /* Để dòng đang gõ, ô đang focus không chui dưới viên thuốc và thanh nút ghim. */
   html {
+    scroll-padding-top: 80px;
     scroll-padding-bottom: 130px;
   }
 
@@ -85,6 +86,10 @@
     max-width: 720px;
     margin: 0 auto;
     padding: 16px;
+  }
+
+  main.wide {
+    max-width: 1040px;
   }
 
   .login {
@@ -224,6 +229,41 @@
     background: #dcefe5;
   }
 
+  .counters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .counters button {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 14px;
+    border-radius: 12px;
+    text-align: left;
+  }
+
+  .counters button[aria-pressed='true'] {
+    border-color: var(--brand);
+    box-shadow: inset 0 0 0 1px var(--brand);
+  }
+
+  .counters span {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+  }
+
+  .counters strong {
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  @media (min-width: 640px) {
+    .counters {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
   .filters {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
@@ -238,17 +278,40 @@
     list-style: none;
   }
 
-  .products li {
-    margin-bottom: 8px;
+  .product-box {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .products li + li {
+    border-top: 1px solid var(--line);
   }
 
   .products button {
     display: flex;
     gap: 12px;
     width: 100%;
-    padding: 8px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 0;
     font-weight: 400;
     text-align: left;
+  }
+
+  .products button:hover {
+    background: var(--bg);
+  }
+
+  .products button:focus-visible {
+    outline-offset: -3px; /* khung bo góc cắt phần nằm ngoài */
+  }
+
+  .product-head,
+  .product-date,
+  .product-edit {
+    display: none;
   }
 
   .products img,
@@ -283,12 +346,57 @@
     font-size: 0.85rem;
   }
 
-  .status.published {
+  .status-published {
     background: #cfe9db;
   }
 
-  .status.draft {
+  /* Có tiền tố vì class `hidden` trần là utility ẩn phần tử của Tailwind. */
+  .status-draft {
     background: #fff1cc;
+  }
+
+  /* Màn rộng: mỗi dòng xếp như một hàng trong bảng. */
+  @media (min-width: 640px) {
+    .product-head,
+    .products button {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 2fr) minmax(0, 1.2fr) 84px 88px 20px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .product-head {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .product-text {
+      display: contents;
+    }
+
+    .products .status {
+      justify-self: start;
+    }
+
+    .product-date,
+    .product-edit {
+      display: block;
+    }
+
+    .product-edit {
+      width: 20px;
+      height: 20px;
+      color: var(--ink-muted);
+    }
+
+    .products img,
+    .no-image {
+      width: 64px;
+      height: 64px;
+    }
   }
 
   .images {
@@ -347,5 +455,110 @@
   .actions button {
     flex: 1 1 96px; /* ở 360px, 5 nút vừa 2 hàng */
     padding-inline: 8px;
+  }
+
+  /* Thanh điều hướng: thu gọn chỉ đổi bề ngang nên trang không xê dịch. */
+  .pill {
+    display: flex;
+    position: sticky;
+    top: 8px;
+    z-index: 40; /* trên .form-footer, dưới popup của select */
+    width: max-content;
+    max-width: calc(100% - 16px);
+    margin: 8px auto 0;
+    padding: 4px;
+    border-radius: 999px;
+    background: #111;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+    color: #fff;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  .pill button,
+  .pill a {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 44px;
+    height: 44px;
+    max-width: 200px;
+    padding: 0 12px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .pill button:first-child {
+    gap: 0;
+    padding: 0 8px;
+  }
+
+  .pill img {
+    flex: none;
+    width: 28px;
+    height: 28px;
+  }
+
+  .pill svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+
+  .pill :is(button, a):not(:disabled):hover,
+  .pill [aria-current='page'] {
+    background: #333;
+  }
+
+  .pill .pill-new,
+  .pill .pill-new:not(:disabled):hover {
+    background: var(--brand);
+  }
+
+  .pill :focus-visible {
+    outline-color: #fff;
+    outline-offset: -3px;
+  }
+
+  .pill-current {
+    max-width: 100px;
+    margin-left: 8px;
+    overflow: hidden;
+  }
+
+  .pill:not(.collapsed) .pill-current,
+  .pill.collapsed .pill-fold {
+    visibility: hidden; /* không Tab vào được */
+    min-width: 0;
+    max-width: 0;
+    margin-left: 0;
+    padding-inline: 0;
+    opacity: 0;
+  }
+
+  @media (max-width: 639px) {
+    .pill-wide {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pill-current,
+    .pill .pill-fold {
+      transition:
+        max-width 0.25s ease,
+        min-width 0.25s ease,
+        margin 0.25s ease,
+        padding 0.25s ease,
+        opacity 0.2s ease,
+        visibility 0.25s;
+    }
   }
 }
