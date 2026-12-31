@@ -1,5 +1,6 @@
 ---
 import Admin from '../components/admin/Admin';
+import CatCursor from '../components/CatCursor.astro';
 import '../styles/admin.css';
 ---
 
@@ -14,5 +15,6 @@ import '../styles/admin.css';
   </head>
   <body>
     <Admin client:only="react" />
+    <CatCursor />
   </body>
 </html>

@@ -1,0 +1,105 @@
+<script>
+  interface Cat {
+    setBounds(width: number, height: number): void;
+    pointerMove(x: number, y: number, time: number): void;
+    press(side: 'left', x: number, y: number, time: number): void;
+    pointerLeave(): void;
+    update(
+      dt: number,
+      time: number,
+    ): { pose: unknown; x: number; y: number; scale: number; state: string };
+  }
+  declare global {
+    interface Window {
+      CatController: { create(options: { x: number; y: number; scale: number }): Cat };
+      CatRig: {
+        draw(
+          ctx: CanvasRenderingContext2D,
+          pose: unknown,
+          options: { x: number; y: number; scale: number; coat: string; view: number[] },
+        ): void;
+      };
+    }
+  }
+
+  let x = 0;
+  let y = 0;
+
+  function load(src: string) {
+    return new Promise<void>((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = src;
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error(src));
+      document.head.append(script);
+    });
+  }
+
+  function run() {
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.style.cssText =
+      'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483647';
+    document.body.append(canvas);
+    const ctx = canvas.getContext('2d')!;
+    const cat = window.CatController.create({ x, y, scale: 0.8 });
+
+    function fit() {
+      const ratio = devicePixelRatio || 1;
+      canvas.width = innerWidth * ratio;
+      canvas.height = innerHeight * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      cat.setBounds(innerWidth, innerHeight);
+    }
+    fit();
+    addEventListener('resize', fit);
+    addEventListener('pointermove', (e) => {
+      x = e.clientX;
+      y = e.clientY;
+      if (e.pointerType === 'mouse') cat.pointerMove(x, y, e.timeStamp);
+    });
+    addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button === 0)
+        cat.press('left', e.clientX, e.clientY, e.timeStamp);
+    });
+    document.documentElement.addEventListener('pointerleave', () => cat.pointerLeave());
+    addEventListener('blur', () => cat.pointerLeave());
+
+    let sleeping = false;
+    let last = performance.now();
+    function frame(now: number) {
+      requestAnimationFrame(frame);
+      // Mèo ngủ thì chỉ cần khoảng 30 khung/giây cho đỡ tốn pin.
+      if (sleeping && now - last < 30) return;
+      const c = cat.update(Math.min(0.05, Math.max(0, (now - last) / 1000)), now);
+      last = now;
+      sleeping = c.state === 'sleep';
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      window.CatRig.draw(ctx, c.pose, {
+        x: c.x,
+        y: c.y,
+        scale: c.scale,
+        coat: 'black',
+        view: [0, 0, innerWidth, innerHeight],
+      });
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function start(event: PointerEvent) {
+    if (event.pointerType !== 'mouse') return;
+    x = event.clientX;
+    y = event.clientY;
+    removeEventListener('pointermove', start);
+    load('/meo/pose.js')
+      .then(() => load('/meo/rig.js'))
+      .then(() => load('/meo/clips.js'))
+      .then(() => load('/meo/controller.js'))
+      .then(run)
+      .catch(() => {});
+  }
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    addEventListener('pointermove', start);
+  }
+</script>

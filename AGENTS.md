@@ -15,3 +15,4 @@ Phạm vi sản phẩm nằm trong `affiliate-brief-v2.md`. `affiliate-project-i
 - Chi phí hạ tầng 0 đồng. Host: Cloudflare Workers Static Assets gói Free (cho dùng thương mại), chỉ phục vụ file tĩnh, chưa có mã Worker.
 - Giao diện tiếng Việt, ưu tiên mobile.
 - Tailwind v4 + shadcn/ui (Radix) chỉ dùng cho /admin, khai báo trong src/styles/admin.css; trang khách giữ CSS thuần. CSS viết tay của admin nằm trong @layer base để utility đè được.
+- Mèo chạy theo chuột (`src/components/CatCursor.astro`) dùng engine của Bitan (catcursor.space) theo sự đồng ý riêng cho site này, nằm trong `public/meo/`: không sửa tay, không gắn giấy phép mở, chỉ tải khi có chuột thật.

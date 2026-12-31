@@ -3,6 +3,7 @@ dist/
 docs/
 .remember/
 .claude/
+public/meo/
 *.html
 /*.md
 justdoit.md

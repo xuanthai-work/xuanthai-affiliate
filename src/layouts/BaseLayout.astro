@@ -7,6 +7,7 @@ import '@fontsource/be-vietnam-pro/vietnamese-400.css';
 import '@fontsource/be-vietnam-pro/vietnamese-600.css';
 import headingLatin from '@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2?url';
 import headingVietnamese from '@fontsource/baloo-2/files/baloo-2-vietnamese-800-normal.woff2?url';
+import CatCursor from '../components/CatCursor.astro';
 import { site } from '../data/site';
 import '../styles/global.css';
 
@@ -56,5 +57,6 @@ const { title, description = site.description, home = false } = Astro.props;
         </nav>
       </div>
     </footer>
+    <CatCursor />
   </body>
 </html>

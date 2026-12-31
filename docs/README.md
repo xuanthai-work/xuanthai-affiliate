@@ -21,3 +21,4 @@ Tài liệu dự án. Task đã nghiệm thu PASS được lưu trong `tasks/`.
 | TASK-013 | Viên thuốc điều hướng, danh sách quản trị | 31/12/2026 | **PASS** | [chi tiết](tasks/task-013-admin-pill-nav.md) |
 | TASK-014 | Form sản phẩm 2 cột | 31/12/2026 | **PASS** | [chi tiết](tasks/task-014-admin-form-layout.md) |
 | TASK-015 | Viên thuốc điều hướng kính sáng | 31/12/2026 | **PASS** | [task-015](tasks/task-015-admin-pill-glass.md)  |
+| TASK-016 | Mèo chạy theo con trỏ chuột     | 31/12/2026 | **PASS** | [task-016](tasks/task-016-cursor-cat.md)        |
