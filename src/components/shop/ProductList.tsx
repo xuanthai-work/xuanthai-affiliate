@@ -14,6 +14,7 @@ import {
 import { imageUrl } from '../admin/storage';
 import { LoadError, MissingEnv } from './Messages';
 import { easeOut, Motion } from './Motion';
+import ProductModal from './ProductModal';
 import { ListSkeleton } from './Skeleton';
 import { useLoad } from './useLoad';
 
@@ -28,13 +29,27 @@ export default function ProductList() {
 
 const categoryInUrl = () => new URLSearchParams(location.search).get('danh-muc') ?? '';
 
+/** Để trình duyệt tự xử lý khi khách muốn mở tab mới. */
+const opensElsewhere = (event: MouseEvent) =>
+  event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
+
 function List({ db }: { db: SupabaseClient }) {
   const { state, retry } = useLoad(() => fetchProducts(db));
   const [category, setCategory] = useState(categoryInUrl);
   const [query, setQuery] = useState('');
+  // Slug đang mở trong khung nổi.
+  const [open, setOpen] = useState<string | null>(null);
 
   useEffect(() => {
-    const sync = () => setCategory(categoryInUrl());
+    function sync() {
+      if (location.pathname === '/san-pham/') {
+        // Không đụng danh mục, nếu không danh sách phía sau mất bộ lọc.
+        setOpen(new URLSearchParams(location.search).get('m'));
+      } else {
+        setOpen(null);
+        setCategory(categoryInUrl());
+      }
+    }
     window.addEventListener('popstate', sync);
     return () => window.removeEventListener('popstate', sync);
   }, []);
@@ -79,7 +94,7 @@ function List({ db }: { db: SupabaseClient }) {
               whileHover={{ y: -6 }}
               whileTap={{ scale: 0.96 }}
             >
-              <CardLink db={db} product={product} />
+              <CardLink db={db} product={product} onOpen={setOpen} />
             </m.li>
           ))}
         </AnimatePresence>
@@ -87,6 +102,7 @@ function List({ db }: { db: SupabaseClient }) {
       <p className="message" role="status">
         {shown.length === 0 && 'Không tìm thấy sản phẩm'}
       </p>
+      {open && <ProductModal key={open} db={db} slug={open} onClose={() => history.back()} />}
     </>
   );
 }
@@ -111,8 +127,7 @@ function CategoryNav({ products, current, onChoose }: CategoryNavProps) {
   }, [current]);
 
   function choose(event: MouseEvent<HTMLAnchorElement>) {
-    // Để trình duyệt tự xử lý khi khách muốn mở tab mới.
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (opensElsewhere(event)) return;
     event.preventDefault();
     const { href } = event.currentTarget;
     if (href !== location.href) history.pushState(null, '', href);
@@ -147,14 +162,27 @@ function CategoryNav({ products, current, onChoose }: CategoryNavProps) {
   );
 }
 
-function CardLink({ db, product }: { db: SupabaseClient; product: ListedProduct }) {
+interface CardLinkProps {
+  db: SupabaseClient;
+  product: ListedProduct;
+  onOpen: (slug: string) => void;
+}
+
+function CardLink({ db, product, onOpen }: CardLinkProps) {
   const { slug, title, category, images } = product;
   // Ảnh tải lên trước khi có bản nhỏ thì dùng bản lớn.
   const [hasThumb, setHasThumb] = useState(true);
   const path = hasThumb ? thumbPath(images[0]) : images[0];
 
+  function open(event: MouseEvent<HTMLAnchorElement>) {
+    if (opensElsewhere(event)) return;
+    event.preventDefault();
+    history.pushState(null, '', event.currentTarget.href);
+    onOpen(slug);
+  }
+
   return (
-    <a href={`/san-pham/?m=${slug}`}>
+    <a href={`/san-pham/?m=${slug}`} onClick={open}>
       <span className="card-photo">
         <img src={imageUrl(db, path)} alt="" loading="lazy" onError={() => setHasThumb(false)} />
       </span>

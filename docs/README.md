@@ -23,3 +23,4 @@ Tài liệu dự án. Task đã nghiệm thu PASS được lưu trong `tasks/`.
 | TASK-015 | Viên thuốc điều hướng kính sáng | 31/12/2026 | **PASS** | [task-015](tasks/task-015-admin-pill-glass.md)  |
 | TASK-016 | Mèo chạy theo con trỏ chuột     | 31/12/2026 | **PASS** | [task-016](tasks/task-016-cursor-cat.md)        |
 | TASK-017 | Con trỏ chấm laser, ẩn thanh cuộn | 31/12/2026 | **PASS** | [task-017](tasks/task-017-laser-cursor.md)      |
+| TASK-018 | Sản phẩm mở trong khung nổi       | 31/12/2026 | **PASS** | [task-018](tasks/task-018-product-modal.md)     |

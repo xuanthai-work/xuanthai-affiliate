@@ -15,16 +15,18 @@ export default function ProductPage() {
   if (!publicSupabase) return <MissingEnv />;
   return (
     <Motion>
-      <Detail db={publicSupabase} />
+      <a className="back" href="/">
+        <Icon path="M19 12H5M11 6l-6 6 6 6" />
+        Tất cả sản phẩm
+      </a>
+      <Detail db={publicSupabase} slug={new URLSearchParams(location.search).get('m')} />
     </Motion>
   );
 }
 
-function Detail({ db }: { db: SupabaseClient }) {
-  const { state, retry } = useLoad(async () => {
-    const slug = new URLSearchParams(location.search).get('m');
-    return slug ? fetchProduct(db, slug) : null;
-  });
+/** Dùng chung cho trang đầy đủ và khung nổi. Chỉ tải `slug` lúc mở. */
+export function Detail({ db, slug }: { db: SupabaseClient; slug: string | null }) {
+  const { state, retry } = useLoad(async () => (slug ? fetchProduct(db, slug) : null));
   const product = state.status === 'done' ? state.data : null;
 
   useEffect(() => {
@@ -100,7 +102,7 @@ function Reveal({ className, children }: { className?: string; children: ReactNo
   );
 }
 
-function Icon({ path }: { path: string }) {
+export function Icon({ path }: { path: string }) {
   return (
     <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
       <path d={path} />

@@ -520,6 +520,72 @@ h2 {
   font-size: 1.1875rem;
 }
 
+/* Khung nổi chi tiết sản phẩm --------------------------------------------- */
+
+html:has(.modal[open]) {
+  overflow: hidden;
+}
+
+.modal {
+  width: min(960px, 100% - 32px);
+  max-width: none;
+  max-height: 90dvh;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  border: 0;
+  border-radius: 28px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgb(28 26 79 / 35%);
+}
+
+.modal::backdrop {
+  background: rgb(28 26 79 / 30%);
+  backdrop-filter: blur(8px);
+}
+
+.modal-body {
+  padding: 16px;
+}
+
+/* Dính ở góc khi cuộn trong khung. */
+.modal-close {
+  position: sticky;
+  z-index: 2;
+  top: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 8px auto;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-bottom: 8px;
+}
+
+/* Điện thoại: khung trượt từ đáy, rộng hết màn hình. */
+@media (max-width: 719px) {
+  .modal {
+    width: 100%;
+    max-height: 92dvh;
+    margin-bottom: 0;
+    border-radius: 28px 28px 0 0;
+  }
+}
+
 /* Trang chữ ---------------------------------------------------------------- */
 
 .prose {
@@ -629,6 +695,10 @@ footer :focus-visible {
     animation: rise 0.7s var(--ease-out) backwards;
   }
 
+  .modal[open] {
+    animation: modal-in 0.3s var(--ease-out);
+  }
+
   .bone {
     animation: breathe 1.4s ease-in-out infinite alternate;
   }
@@ -666,6 +736,13 @@ footer :focus-visible {
   }
   60% {
     transform: rotate(-10deg);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
   }
 }
 
