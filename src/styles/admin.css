@@ -514,90 +514,142 @@
     }
   }
 
-  /* Thanh điều hướng: thu gọn chỉ đổi bề ngang nên trang không xê dịch. */
+  /* Thanh điều hướng: bung và thu chỉ đổi bề ngang nên trang không xê dịch. */
   .pill {
-    display: flex;
     position: sticky;
     top: 8px;
     z-index: 40; /* trên .form-footer, dưới popup của select */
-    width: max-content;
+    isolation: isolate;
+    width: 150px; /* AdminNav.tsx đặt lại theo nội dung */
     max-width: calc(100% - 16px);
+    height: 44px;
     margin: 8px auto 0;
-    padding: 4px;
+    overflow: hidden;
+    overflow: clip; /* hidden vẫn bị trình duyệt cuộn ngang khi focus vào mục chưa lộ ra */
     border-radius: 999px;
-    background: #111;
-    box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
-    color: #fff;
-    font-size: 0.95rem;
+    background: #ffffff59;
+    box-shadow:
+      inset 0 1px 1px #fff,
+      inset 0 -2px 3px #ffffffaa,
+      0 0 0 1px #00000014,
+      0 16px 34px -12px #1f3a5f66;
+    backdrop-filter: blur(18px) saturate(200%);
+    color: var(--ink);
+    font-size: 14px;
     white-space: nowrap;
   }
 
-  .pill button,
-  .pill a {
+  @supports not (backdrop-filter: blur(1px)) {
+    .pill {
+      background: #ffffffee;
+    }
+  }
+
+  /* Vệt sáng bóng ở nửa trên */
+  .pill::before {
+    content: '';
+    position: absolute;
+    top: 1px;
+    right: 12px;
+    left: 12px;
+    z-index: -1;
+    height: 44%;
+    border-radius: 999px;
+    background: linear-gradient(#ffffffd0, #ffffff10);
+  }
+
+  .pill-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: max-content;
+    height: 100%;
+    padding-right: 6px;
+  }
+
+  .pill-logo,
+  .pill-item {
     display: flex;
     flex: none;
     align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-width: 44px;
-    height: 44px;
-    max-width: 200px;
-    padding: 0 12px;
-    overflow: hidden;
     border: 0;
     border-radius: 999px;
     background: none;
-    color: inherit;
-    font-weight: 600;
-    text-decoration: none;
   }
 
-  .pill button:first-child {
-    gap: 0;
-    padding: 0 8px;
+  /* Lúc thu gọn, nút logo phủ hết viên thuốc. */
+  .pill-logo {
+    gap: 8px;
+    min-width: 150px;
+    height: 44px;
+    padding: 0 16px 0 6px;
+  }
+
+  .pill.open .pill-logo {
+    min-width: 0;
+    margin-right: -6px; /* nút rộng đủ 44px mà vẫn cách mục kế 6px */
+    padding-right: 6px;
+  }
+
+  .pill.open .pill-current {
+    display: none;
   }
 
   .pill img {
-    flex: none;
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    box-shadow:
+      inset 0 1px 1px #ffffff55,
+      0 2px 6px #0006;
   }
 
   .pill svg {
-    flex: none;
     width: 18px;
     height: 18px;
   }
 
-  .pill :is(button, a):not(:disabled):hover,
-  .pill [aria-current='page'] {
-    background: #333;
+  .pill-item {
+    position: relative;
+    justify-content: center;
+    gap: 6px;
+    min-width: 44px;
+    height: 34px;
+    min-height: 0;
+    padding: 0 12px;
+    font-weight: 600;
+    text-decoration: none;
   }
 
-  .pill .pill-new,
-  .pill .pill-new:not(:disabled):hover {
-    background: var(--brand);
+  /* Vùng chạm cao đủ 44px */
+  .pill-item::after {
+    content: '';
+    position: absolute;
+    inset: -5px 0;
+  }
+
+  .pill:not(.open) .pill-item {
+    visibility: hidden; /* không Tab vào được */
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .pill-item:not(:disabled):hover,
+  .pill-item[aria-current='page'] {
+    background: #00000012;
+  }
+
+  .pill .pill-item.pill-new {
+    background: linear-gradient(#35906f, #1f5f4a);
+    box-shadow:
+      inset 0 1px 0 #ffffff66,
+      inset 0 -2px 4px #0004,
+      0 3px 8px #0d3a2a66;
+    color: #fff;
   }
 
   .pill :focus-visible {
-    outline-color: #fff;
     outline-offset: -3px;
-  }
-
-  .pill-current {
-    max-width: 100px;
-    margin-left: 8px;
-    overflow: hidden;
-  }
-
-  .pill:not(.collapsed) .pill-current,
-  .pill.collapsed .pill-fold {
-    visibility: hidden; /* không Tab vào được */
-    min-width: 0;
-    max-width: 0;
-    margin-left: 0;
-    padding-inline: 0;
-    opacity: 0;
   }
 
   @media (max-width: 639px) {
@@ -606,16 +658,45 @@
     }
   }
 
+  @media (max-width: 359px) {
+    .pill-row {
+      gap: 2px;
+    }
+
+    .pill-item {
+      padding: 0 8px;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    .pill-current,
-    .pill .pill-fold {
+    /* Thu lại không được nảy: hẹp quá đà thì mép chạy khỏi con trỏ rồi quay lại, viên thuốc tự bung. */
+    .pill {
       transition:
-        max-width 0.25s ease,
-        min-width 0.25s ease,
-        margin 0.25s ease,
-        padding 0.25s ease,
-        opacity 0.2s ease,
-        visibility 0.25s;
+        width 0.3s ease,
+        transform 0.25s ease;
+    }
+
+    .pill.open {
+      transform: scale(1.03);
+      transition:
+        width 0.55s
+          linear(0, 0.22 7%, 0.63 17%, 0.93 28%, 1.06 39%, 1.07 46%, 1.02 62%, 0.995 78%, 1),
+        transform 0.25s ease;
+    }
+
+    .pill:not(.open) .pill-item {
+      filter: blur(6px);
+      transition:
+        opacity 0.2s,
+        filter 0.2s,
+        visibility 0s 0.2s;
+    }
+
+    /* visibility đổi ngay để Tab nhanh không bỏ sót mục. */
+    .pill.open .pill-item {
+      transition:
+        opacity 0.2s 0.1s,
+        filter 0.2s 0.1s;
     }
   }
 }

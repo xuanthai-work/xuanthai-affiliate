@@ -20,3 +20,4 @@ Tài liệu dự án. Task đã nghiệm thu PASS được lưu trong `tasks/`.
 | TASK-012 | Ô select dùng shadcn/ui | 31/12/2026 | **PASS** | [chi tiết](tasks/task-012-shadcn-select.md) |
 | TASK-013 | Viên thuốc điều hướng, danh sách quản trị | 31/12/2026 | **PASS** | [chi tiết](tasks/task-013-admin-pill-nav.md) |
 | TASK-014 | Form sản phẩm 2 cột | 31/12/2026 | **PASS** | [chi tiết](tasks/task-014-admin-form-layout.md) |
+| TASK-015 | Viên thuốc điều hướng kính sáng | 31/12/2026 | **PASS** | [task-015](tasks/task-015-admin-pill-glass.md)  |
