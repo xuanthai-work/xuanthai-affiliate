@@ -274,34 +274,36 @@ export default function ProductForm({ db, product, onSaved, onDeleted, onCancel 
             />
           </label>
 
-          {errors.length > 0 && (
-            <ul className="error" role="alert">
-              {errors.map((message) => (
-                <li key={message}>{message}</li>
-              ))}
-            </ul>
-          )}
-          <p role="status">{busy}</p>
-          <div className="actions">
-            <button type="button" className="primary" onClick={() => void save('published')}>
-              Đăng
-            </button>
-            <button type="button" onClick={() => void save('draft')}>
-              Lưu nháp
-            </button>
-            {product?.status === 'published' && (
-              <button type="button" onClick={() => void save('hidden')}>
-                Ẩn
-              </button>
+          <div className="form-footer">
+            {errors.length > 0 && (
+              <ul className="error" role="alert">
+                {errors.map((message) => (
+                  <li key={message}>{message}</li>
+                ))}
+              </ul>
             )}
-            <button type="button" onClick={onCancel}>
-              Huỷ
-            </button>
-            {product && (
-              <button type="button" className="danger" onClick={() => void remove(product)}>
-                Xoá
+            <p role="status">{busy}</p>
+            <div className="actions">
+              <button type="button" className="primary" onClick={() => void save('published')}>
+                Đăng
               </button>
-            )}
+              <button type="button" onClick={() => void save('draft')}>
+                Lưu nháp
+              </button>
+              {product?.status === 'published' && (
+                <button type="button" onClick={() => void save('hidden')}>
+                  Ẩn
+                </button>
+              )}
+              <button type="button" onClick={onCancel}>
+                Huỷ
+              </button>
+              {product && (
+                <button type="button" className="danger" onClick={() => void remove(product)}>
+                  Xoá
+                </button>
+              )}
+            </div>
           </div>
         </fieldset>
       </form>

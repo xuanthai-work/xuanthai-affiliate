@@ -12,6 +12,16 @@
   box-sizing: border-box;
 }
 
+/* Để dòng đang gõ, ô đang focus không chui dưới thanh nút ghim. */
+html {
+  scroll-padding-bottom: 130px;
+}
+
+/* Đang hiện lỗi thì thanh cao thêm tối đa 30vh. */
+html:has(.form-footer ul.error) {
+  scroll-padding-bottom: calc(140px + 30vh);
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -91,6 +101,15 @@ textarea {
 
 textarea {
   resize: vertical;
+}
+
+/* Tự cao theo nội dung; trình duyệt cũ giữ ô 8 dòng kéo tay được. */
+@supports (field-sizing: content) {
+  textarea {
+    field-sizing: content;
+    min-height: calc(4lh + 20px); /* rows không còn quyết định chiều cao */
+    resize: none; /* kéo tay sẽ đặt chiều cao cứng, mất tự giãn */
+  }
 }
 
 button {
@@ -230,6 +249,26 @@ ul.error {
   color: var(--muted);
 }
 
+.form-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin: 0 -16px; /* phủ hết lề của main */
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.form-footer p {
+  margin: 0;
+}
+
+.form-footer ul.error {
+  max-height: 30vh;
+  margin: 0 0 8px;
+  overflow-y: auto;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -237,5 +276,6 @@ ul.error {
 }
 
 .actions button {
-  flex: 1 1 130px;
+  flex: 1 1 96px; /* ở 360px, 5 nút vừa 2 hàng */
+  padding-inline: 8px;
 }
