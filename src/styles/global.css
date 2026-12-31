@@ -17,7 +17,7 @@
 }
 
 html {
-  scrollbar-color: var(--ink) var(--sand);
+  scrollbar-width: none;
 }
 
 body {

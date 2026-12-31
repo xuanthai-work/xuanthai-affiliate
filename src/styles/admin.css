@@ -63,6 +63,7 @@
   html {
     scroll-padding-top: 80px;
     scroll-padding-bottom: 130px;
+    scrollbar-width: none; /* vẫn cuộn được, chỉ ẩn thanh */
   }
 
   /* Đang hiện lỗi thì thanh cao thêm tối đa 30vh. */
